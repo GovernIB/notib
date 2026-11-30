@@ -2,7 +2,7 @@ package es.caib.notib.api.interna.controller;
 
 import es.caib.notib.client.domini.EnviamentTipus;
 import es.caib.notib.logic.intf.dto.ApiConsulta;
-import es.caib.notib.logic.intf.dto.AplicacioVersio;
+import es.caib.notib.logic.intf.dto.AplicacioApiVersio;
 import es.caib.notib.logic.intf.dto.ArxiuDto;
 import es.caib.notib.client.domini.consulta.Arxiu;
 import es.caib.notib.logic.intf.rest.consulta.Resposta;
@@ -68,7 +68,7 @@ public class ConsultaApiRestV1Controller {
 			@RequestParam(value = "mida", required = false) Integer mida) {
 
 		var auth = SecurityContextHolder.getContext().getAuthentication();
-		aplicacioService.updateVersioApi(auth.getName(), AplicacioVersio.v1);
+		aplicacioService.updateVersioApi(auth.getName(), AplicacioApiVersio.v1, "/comunicacions/{dniTitular}");
 		var location = ServletUriComponentsBuilder.fromServletMapping(request).path(PATH).buildAndExpand().toUri();
 		var basePath = location.toString();
 		var consulta = ApiConsulta.builder().dniTitular(dniTitular).tipus(EnviamentTipus.COMUNICACIO).estatFinal(null)
@@ -93,7 +93,7 @@ public class ConsultaApiRestV1Controller {
 			@RequestParam(value = "mida", required = false) Integer mida) {
 
 		var auth = SecurityContextHolder.getContext().getAuthentication();
-		aplicacioService.updateVersioApi(auth.getName(), AplicacioVersio.v1);
+		aplicacioService.updateVersioApi(auth.getName(), AplicacioApiVersio.v1, "/notificacions/{dniTitular}");
 		var location = ServletUriComponentsBuilder.fromServletMapping(request).path(PATH).buildAndExpand().toUri();
 		var basePath = location.toString();
 		var consulta = ApiConsulta.builder().dniTitular(dniTitular).tipus(EnviamentTipus.NOTIFICACIO).estatFinal(null)
@@ -122,7 +122,7 @@ public class ConsultaApiRestV1Controller {
 			@RequestParam(value = "mida", required = false) Integer mida) {
 
 		var auth = SecurityContextHolder.getContext().getAuthentication();
-		aplicacioService.updateVersioApi(auth.getName(), AplicacioVersio.v1);
+		aplicacioService.updateVersioApi(auth.getName(), AplicacioApiVersio.v1, "/comunicacions/{dniTitular}/pendents");
 		var location = ServletUriComponentsBuilder.fromServletMapping(request).path(PATH).buildAndExpand().toUri();
 		var basePath = location.toString();
 		var consulta = ApiConsulta.builder().dniTitular(dniTitular).tipus(EnviamentTipus.COMUNICACIO).estatFinal(false)
@@ -151,7 +151,7 @@ public class ConsultaApiRestV1Controller {
 			@RequestParam(value = "mida", required = false) Integer mida) {
 
 		var auth = SecurityContextHolder.getContext().getAuthentication();
-		aplicacioService.updateVersioApi(auth.getName(), AplicacioVersio.v1);
+		aplicacioService.updateVersioApi(auth.getName(), AplicacioApiVersio.v1, "/notificacions/{dniTitular}/pendents");
 		var location = ServletUriComponentsBuilder.fromServletMapping(request).path(PATH).buildAndExpand().toUri();
 		var basePath = location.toString();
 		var consulta = ApiConsulta.builder().dniTitular(dniTitular).tipus(EnviamentTipus.NOTIFICACIO).estatFinal(false)
@@ -180,7 +180,7 @@ public class ConsultaApiRestV1Controller {
 			@RequestParam(value = "mida", required = false) Integer mida) {
 
 		var auth = SecurityContextHolder.getContext().getAuthentication();
-		aplicacioService.updateVersioApi(auth.getName(), AplicacioVersio.v1);
+		aplicacioService.updateVersioApi(auth.getName(), AplicacioApiVersio.v1, "/comunicacions/{dniTitular}/llegides");
 		var location = ServletUriComponentsBuilder.fromServletMapping(request).path(PATH).buildAndExpand().toUri();
 		var basePath = location.toString();
 		var consulta = ApiConsulta.builder().dniTitular(dniTitular).tipus(EnviamentTipus.COMUNICACIO).estatFinal(true)
@@ -209,7 +209,7 @@ public class ConsultaApiRestV1Controller {
 			@RequestParam(value = "mida", required = false) Integer mida) {
 
 		var auth = SecurityContextHolder.getContext().getAuthentication();
-		aplicacioService.updateVersioApi(auth.getName(), AplicacioVersio.v1);
+		aplicacioService.updateVersioApi(auth.getName(), AplicacioApiVersio.v1, "/notificacions/{dniTitular}/llegides");
 		var location = ServletUriComponentsBuilder.fromServletMapping(request).path(PATH).buildAndExpand().toUri();
 		var basePath = location.toString();
 		var consulta = ApiConsulta.builder().dniTitular(dniTitular).tipus(EnviamentTipus.NOTIFICACIO).estatFinal(true)
@@ -227,7 +227,7 @@ public class ConsultaApiRestV1Controller {
 	public ResponseEntity<Arxiu> getDocument(HttpServletRequest request, @Parameter(description = "Identificador de la notificació de la que es vol obtenir el document", required = true) @PathVariable Long notificacioId) {
 
 		var auth = SecurityContextHolder.getContext().getAuthentication();
-		aplicacioService.updateVersioApi(auth.getName(), AplicacioVersio.v1);
+		aplicacioService.updateVersioApi(auth.getName(), AplicacioApiVersio.v1, "/document/{notificacioId}");
 		Arxiu document;
 		ArxiuDto arxiu = null;
 		var status = HttpStatus.OK;
@@ -256,7 +256,7 @@ public class ConsultaApiRestV1Controller {
 	public ResponseEntity<Arxiu> getCertificacio(HttpServletRequest request, @Parameter(description = "Identificador de l'enviament de la que es vol obtenir la certificació", required = true) @PathVariable Long enviamentId) {
 
 		var auth = SecurityContextHolder.getContext().getAuthentication();
-		aplicacioService.updateVersioApi(auth.getName(), AplicacioVersio.v1);
+		aplicacioService.updateVersioApi(auth.getName(), AplicacioApiVersio.v1, "/certificacio/{enviamentId}");
 		Arxiu certificacio;
 		ArxiuDto arxiu = null;
 		var status = HttpStatus.OK;
@@ -281,7 +281,7 @@ public class ConsultaApiRestV1Controller {
 	public ResponseEntity<Arxiu> getJustificant(HttpServletRequest request, @Parameter(description = "Identificador de l'enviament de la que es vol obtenir el justificant", required = true) @PathVariable Long enviamentId) {
 
 		var auth = SecurityContextHolder.getContext().getAuthentication();
-		aplicacioService.updateVersioApi(auth.getName(), AplicacioVersio.v1);
+		aplicacioService.updateVersioApi(auth.getName(), AplicacioApiVersio.v1, "/justificant/{enviamentId}");
 		Arxiu justificant;
 		byte[] contingutJustificant = null;
 		var status = HttpStatus.OK;

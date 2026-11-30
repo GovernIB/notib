@@ -18,7 +18,7 @@ import es.caib.notib.logic.helper.ConversioTipusHelper;
 import es.caib.notib.logic.helper.ExcepcioLogHelper;
 import es.caib.notib.logic.helper.MessageHelper;
 import es.caib.notib.logic.helper.MetricsHelper;
-import es.caib.notib.logic.intf.dto.AplicacioVersio;
+import es.caib.notib.logic.intf.dto.AplicacioApiVersio;
 import es.caib.notib.logic.intf.dto.ArxiuDto;
 import es.caib.notib.logic.intf.dto.ExcepcioLogDto;
 import es.caib.notib.logic.intf.dto.ProcessosInicialsEnum;
@@ -32,6 +32,9 @@ import es.caib.notib.persist.repository.AplicacioRepository;
 import es.caib.notib.persist.repository.ProcessosInicialsRepository;
 import es.caib.notib.persist.repository.UsuariRepository;
 import es.caib.notib.persist.repository.acl.AclSidRepository;
+import es.caib.notib.persist.resourceentity.AplicacioEstadisticaResourceEntity;
+import es.caib.notib.persist.resourcerepository.AplicacioEstadisticaResourceRepository;
+import es.caib.notib.persist.resourcerepository.AplicacioResourceRepository;
 import es.caib.notib.plugin.SistemaExternException;
 import es.caib.notib.plugin.usuari.DadesUsuari;
 import io.micrometer.core.instrument.Measurement;
@@ -81,6 +84,10 @@ public class AplicacioServiceImpl implements AplicacioService {
 	private UsuariRepository usuariRepository;
 	@Autowired
 	private AplicacioRepository aplicacioRepository;
+	@Autowired
+	private AplicacioResourceRepository aplicacioResourceRepository;
+	@Autowired
+	private AplicacioEstadisticaResourceRepository aplicacioEstadisticaResourceRepository;
 	@Autowired
 	private AclSidRepository aclSidRepository;
 	@Autowired
@@ -668,7 +675,7 @@ public class AplicacioServiceImpl implements AplicacioService {
 
 	@Transactional
 	@Override
-	public void updateVersioApi(String usuariCodi, AplicacioVersio versio) {
+	public void updateVersioApi(String usuariCodi, AplicacioApiVersio versio, String url) {
 
 		if (Strings.isNullOrEmpty(usuariCodi)) {
 			log.error("No s'ha actualitzat la versio de l'API, el codi de l'usuari es null. Versio: " + versio);
@@ -676,6 +683,21 @@ public class AplicacioServiceImpl implements AplicacioService {
 		try {
 			var aplicacio = aplicacioRepository.findByUsuariCodi(usuariCodi);
 			aplicacio.updateDarreraVersio(versio);
+
+			var estadistica = aplicacioEstadisticaResourceRepository.findByAplicacioUsuariCodiAndUrlAndVersioApi(usuariCodi, url, versio);
+			if (estadistica.isPresent()) {
+				var entitat = estadistica.get();
+				entitat.setNumCrides(entitat.getNumCrides() == null ? 1 : entitat.getNumCrides() + 1);
+				aplicacioEstadisticaResourceRepository.save(entitat);
+				return;
+			}
+			var aplicacioResource = aplicacioResourceRepository.findByUsuariCodi(usuariCodi);
+			var nova = new AplicacioEstadisticaResourceEntity();
+			nova.setAplicacio(aplicacioResource);
+			nova.setVersioApi(versio);
+			nova.setUrl(url);
+			nova.setNumCrides(1L);
+			aplicacioEstadisticaResourceRepository.save(nova);
 		} catch (Exception ex) {
 			log.error("Error actualitzant la versio de l'API emprada per l'aplicacio client: " + usuariCodi + " versio: " + versio, ex);
 		}

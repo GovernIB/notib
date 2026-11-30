@@ -39,6 +39,7 @@ export type Pantalla = 'home'
     | 'grups'
     | 'pagadorspostal'
     | 'pagadorscie'
+    | 'aplicacionsEstadistica'
 ;
 /**
  * Rols autoritzats per pantalla. És l'única font de veritat del control d'accés de la interfície:
@@ -60,6 +61,7 @@ export const PANTALLA_ROLS: Record<Pantalla, string[]> = {
     home: ROLS_APLICACIO,
     entitats: [ROLE_SUPER],
     integracions: [ROLE_SUPER],
+    aplicacionsEstadistica: [ROLE_SUPER],
     excepcions: [ROLE_SUPER],
     metriques: [ROLE_SUPER],
     monitorSistema: [ROLE_SUPER],

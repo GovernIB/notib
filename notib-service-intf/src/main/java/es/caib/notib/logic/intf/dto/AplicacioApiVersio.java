@@ -1,6 +1,6 @@
 package es.caib.notib.logic.intf.dto;
 
-public enum AplicacioVersio {
+public enum AplicacioApiVersio {
 
 	LegacyV2,
 	LegacyV22,

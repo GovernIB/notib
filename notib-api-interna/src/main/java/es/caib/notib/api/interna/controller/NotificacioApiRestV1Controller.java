@@ -10,7 +10,7 @@ import es.caib.notib.client.domini.RespostaConsultaDadesRegistre;
 import es.caib.notib.client.domini.RespostaConsultaEstatEnviament;
 import es.caib.notib.client.domini.RespostaConsultaEstatNotificacio;
 import es.caib.notib.client.domini.RespostaConsultaJustificantEnviament;
-import es.caib.notib.logic.intf.dto.AplicacioVersio;
+import es.caib.notib.logic.intf.dto.AplicacioApiVersio;
 import es.caib.notib.logic.intf.dto.notificacio.Notificacio;
 import io.swagger.v3.oas.annotations.Hidden;
 import io.swagger.v3.oas.annotations.Operation;
@@ -52,7 +52,7 @@ public class NotificacioApiRestV1Controller extends NotificacioApiRestBaseContro
 	public RespostaAlta alta(@Parameter(description = "Objecte amb les dades necessàries per a generar una notificació", required = true) @RequestBody Notificacio notificacio) {
 
 		var auth = SecurityContextHolder.getContext().getAuthentication();
-		aplicacioService.updateVersioApi(auth.getName(), AplicacioVersio.v1);
+		aplicacioService.updateVersioApi(auth.getName(), AplicacioApiVersio.v1, "/alta");
 		try {
 			return notificacioServiceWs.alta(notificacio);
 		} catch (Exception e) {
@@ -67,7 +67,7 @@ public class NotificacioApiRestV1Controller extends NotificacioApiRestBaseContro
 	public RespostaConsultaEstatNotificacio consultaEstatNotificacio(HttpServletRequest request) {
 
 		var auth = SecurityContextHolder.getContext().getAuthentication();
-		aplicacioService.updateVersioApi(auth.getName(), AplicacioVersio.v1);
+		aplicacioService.updateVersioApi(auth.getName(), AplicacioApiVersio.v1, "/consultaEstatNotificacio/**");
 		var identificador = extractIdentificador(request);
 		try {
 			if (!identificador.isEmpty()) {
@@ -87,7 +87,7 @@ public class NotificacioApiRestV1Controller extends NotificacioApiRestBaseContro
 	public RespostaConsultaEstatEnviament consultaEstatEnviament(HttpServletRequest request) {
 
 		var auth = SecurityContextHolder.getContext().getAuthentication();
-		aplicacioService.updateVersioApi(auth.getName(), AplicacioVersio.v1);
+		aplicacioService.updateVersioApi(auth.getName(), AplicacioApiVersio.v1, "/consultaEstatEnviament/**");
 		var referencia = extractIdentificador(request);
 		try {
 			if (!referencia.isEmpty()) {
@@ -106,7 +106,7 @@ public class NotificacioApiRestV1Controller extends NotificacioApiRestBaseContro
 	public RespostaConsultaDadesRegistre consultaDadesRegistre(@Parameter(description = "Objecte amb les dades necessàries per consultar les dades de registre d'una notificació o enviament") @RequestBody DadesConsulta dadesConsulta) {
 
 		var auth = SecurityContextHolder.getContext().getAuthentication();
-		aplicacioService.updateVersioApi(auth.getName(), AplicacioVersio.v1);
+		aplicacioService.updateVersioApi(auth.getName(), AplicacioApiVersio.v1, "/consultaDadesRegistre");
 		try {
 			return notificacioServiceWs.consultaDadesRegistre(dadesConsulta);
 		} catch (Exception e) {
@@ -121,7 +121,7 @@ public class NotificacioApiRestV1Controller extends NotificacioApiRestBaseContro
 	public RespostaConsultaJustificantEnviament consultaJustificantV1(HttpServletRequest request) {
 
 		var auth = SecurityContextHolder.getContext().getAuthentication();
-		aplicacioService.updateVersioApi(auth.getName(), AplicacioVersio.v1);
+		aplicacioService.updateVersioApi(auth.getName(), AplicacioApiVersio.v1, "/consultaJustificantNotificacio/**");
 		var resposta = consultaJustificant(request);
 		var contingut = resposta.getJustificant().getContingut();
 		resposta.getJustificant().setContingut(org.apache.commons.codec.binary.Base64.encodeBase64(contingut));
@@ -135,7 +135,7 @@ public class NotificacioApiRestV1Controller extends NotificacioApiRestBaseContro
 	public RespostaConsultaJustificantEnviament consultaJustificantV1Raw(HttpServletRequest request) {
 
 		var auth = SecurityContextHolder.getContext().getAuthentication();
-		aplicacioService.updateVersioApi(auth.getName(), AplicacioVersio.v1);
+		aplicacioService.updateVersioApi(auth.getName(), AplicacioApiVersio.v1, "/consultaJustificantNotificacioRaw/**");
 		return consultaJustificant(request);
 	}
 
@@ -147,7 +147,7 @@ public class NotificacioApiRestV1Controller extends NotificacioApiRestBaseContro
 										@RequestBody PermisConsulta permisConsulta) {
 
 		var auth = SecurityContextHolder.getContext().getAuthentication();
-		aplicacioService.updateVersioApi(auth.getName(), AplicacioVersio.v1);
+		aplicacioService.updateVersioApi(auth.getName(), AplicacioApiVersio.v1, "/permisConsulta");
 		return donarPermisConsulta(permisConsulta);
 	}
 }

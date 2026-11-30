@@ -7,14 +7,13 @@ import es.caib.notib.api.interna.openapi.interficies.NotificacioApiRestV3Intf;
 import es.caib.notib.client.domini.DadesConsulta;
 import es.caib.notib.client.domini.PermisConsulta;
 import es.caib.notib.client.domini.RespostaAltaV2;
-import es.caib.notib.client.domini.RespostaAnulacio;
 import es.caib.notib.client.domini.RespostaConsultaDadesRegistreV2;
 import es.caib.notib.client.domini.RespostaConsultaEstatEnviamentV2;
 import es.caib.notib.client.domini.RespostaConsultaEstatNotificacioV2;
 import es.caib.notib.client.domini.RespostaConsultaJustificantEnviament;
 import es.caib.notib.client.domini.ampliarPlazo.AmpliarPlazoOE;
 import es.caib.notib.client.domini.ampliarPlazo.RespuestaAmpliarPlazoOE;
-import es.caib.notib.logic.intf.dto.AplicacioVersio;
+import es.caib.notib.logic.intf.dto.AplicacioApiVersio;
 import es.caib.notib.logic.intf.dto.anular.Anulacio;
 import es.caib.notib.logic.intf.dto.anular.RespostaAnular;
 import es.caib.notib.logic.intf.dto.notificacio.Notificacio;
@@ -60,7 +59,7 @@ public class NotificacioApiRestV3Controller extends NotificacioApiRestBaseContro
 	public RespostaAltaV2 alta(@RequestBody NotificacioV3 notificacio) {
 
 		var auth = SecurityContextHolder.getContext().getAuthentication();
-		aplicacioService.updateVersioApi(auth.getName(), AplicacioVersio.v3);
+		aplicacioService.updateVersioApi(auth.getName(), AplicacioApiVersio.v3, "/alta");
 		try {
 			var not = new Notificacio(notificacio);
 			var resposta = notificacioServiceWs.altaV2(not);
@@ -79,7 +78,7 @@ public class NotificacioApiRestV3Controller extends NotificacioApiRestBaseContro
 	public RespostaAnular anular(@RequestBody Anulacio anulacio) {
 
 		var auth = SecurityContextHolder.getContext().getAuthentication();
-		aplicacioService.updateVersioApi(auth.getName(), AplicacioVersio.v3);
+		aplicacioService.updateVersioApi(auth.getName(), AplicacioApiVersio.v3, "/anular");
 		try {
 			return notificacioServiceWs.anular(anulacio);
 		} catch (Exception e) {
@@ -94,7 +93,7 @@ public class NotificacioApiRestV3Controller extends NotificacioApiRestBaseContro
 	public RespostaConsultaEstatNotificacioV2 consultaEstatNotificacio(HttpServletRequest request, @PathVariable("identificador") String identificador) {
 
 		var auth = SecurityContextHolder.getContext().getAuthentication();
-		aplicacioService.updateVersioApi(auth.getName(), AplicacioVersio.v3);
+		aplicacioService.updateVersioApi(auth.getName(), AplicacioApiVersio.v3, "/consultaEstatNotificacio/{identificador}");
 		try {
 			if (!identificador.isEmpty()) {
 				return notificacioServiceWs.consultaEstatNotificacioV2(identificador);
@@ -110,7 +109,7 @@ public class NotificacioApiRestV3Controller extends NotificacioApiRestBaseContro
 	public RespostaConsultaEstatEnviamentV2 consultaEstatEnviament(HttpServletRequest request, @PathVariable("referencia") String referencia) throws UnsupportedEncodingException {
 
 		var auth = SecurityContextHolder.getContext().getAuthentication();
-		aplicacioService.updateVersioApi(auth.getName(), AplicacioVersio.v3);
+		aplicacioService.updateVersioApi(auth.getName(), AplicacioApiVersio.v3, "/consultaEstatEnviament/{referencia}");
 		try {
 			if (!referencia.isEmpty()) {
 				return notificacioServiceWs.consultaEstatEnviamentV2(referencia);
@@ -126,7 +125,7 @@ public class NotificacioApiRestV3Controller extends NotificacioApiRestBaseContro
 	public RespostaConsultaDadesRegistreV2 consultaDadesRegistre(@RequestBody DadesConsulta dadesConsulta) {
 
 		var auth = SecurityContextHolder.getContext().getAuthentication();
-		aplicacioService.updateVersioApi(auth.getName(), AplicacioVersio.v3);
+		aplicacioService.updateVersioApi(auth.getName(), AplicacioApiVersio.v3, "/consultaDadesRegistre");
 		try {
 			return notificacioServiceWs.consultaDadesRegistreV2(dadesConsulta);
 		} catch (Exception e) {
@@ -138,7 +137,7 @@ public class NotificacioApiRestV3Controller extends NotificacioApiRestBaseContro
 	public RespostaConsultaJustificantEnviament consultaJustificantV2(HttpServletRequest request, @PathVariable("referencia") String referencia) {
 
 		var auth = SecurityContextHolder.getContext().getAuthentication();
-		aplicacioService.updateVersioApi(auth.getName(), AplicacioVersio.v3);
+		aplicacioService.updateVersioApi(auth.getName(), AplicacioApiVersio.v3, "/consultaJustificantNotificacio/{referencia}");
 		var resposta = consultaJustificant(request);
 		var contingut = resposta.getJustificant().getContingut();
 		resposta.getJustificant().setContingut(org.apache.commons.codec.binary.Base64.encodeBase64(contingut));
@@ -149,7 +148,7 @@ public class NotificacioApiRestV3Controller extends NotificacioApiRestBaseContro
 	public RespostaConsultaJustificantEnviament consultaJustificantV2Raw(HttpServletRequest request, @PathVariable("referencia") String referencia) {
 
 		var auth = SecurityContextHolder.getContext().getAuthentication();
-		aplicacioService.updateVersioApi(auth.getName(), AplicacioVersio.v3);
+		aplicacioService.updateVersioApi(auth.getName(), AplicacioApiVersio.v3, "/consultaJustificantNotificacioRaw/{referencia}");
 		return consultaJustificant(request);
 	}
 
@@ -159,7 +158,7 @@ public class NotificacioApiRestV3Controller extends NotificacioApiRestBaseContro
 	public String donarPermisConsultaV2(@RequestBody PermisConsulta permisConsulta) {
 
 		var auth = SecurityContextHolder.getContext().getAuthentication();
-		aplicacioService.updateVersioApi(auth.getName(), AplicacioVersio.v3);
+		aplicacioService.updateVersioApi(auth.getName(), AplicacioApiVersio.v3, "/permisConsulta");
 		return donarPermisConsulta(permisConsulta);
 	}
 
@@ -168,7 +167,7 @@ public class NotificacioApiRestV3Controller extends NotificacioApiRestBaseContro
 	public RespuestaAmpliarPlazoOE ampliarPlazo(@RequestBody AmpliarPlazoOE ampliarPlazo, HttpServletRequest request, HttpServletResponse response) {
 
 		var auth = SecurityContextHolder.getContext().getAuthentication();
-		aplicacioService.updateVersioApi(auth.getName(), AplicacioVersio.v3);
+		aplicacioService.updateVersioApi(auth.getName(), AplicacioApiVersio.v3, "/ampliarPlazo");
 		var resposta = notificacioServiceWs.ampliarPlazo(ampliarPlazo);
 		return resposta;
 	}

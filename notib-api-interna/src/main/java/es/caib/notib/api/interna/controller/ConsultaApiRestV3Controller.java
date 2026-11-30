@@ -1,6 +1,5 @@
 package es.caib.notib.api.interna.controller;
 
-import es.caib.notib.api.interna.openapi.interficies.ConsultaApiRestV2Intf;
 import es.caib.notib.api.interna.openapi.interficies.ConsultaApiRestV3Intf;
 import es.caib.notib.api.interna.util.EnhancedBooleanEditor;
 import es.caib.notib.api.interna.util.EnhancedDateEditor;
@@ -9,7 +8,7 @@ import es.caib.notib.client.domini.Idioma;
 import es.caib.notib.client.domini.consulta.Arxiu;
 import es.caib.notib.client.domini.consulta.RespostaConsultaV2;
 import es.caib.notib.logic.intf.dto.ApiConsulta;
-import es.caib.notib.logic.intf.dto.AplicacioVersio;
+import es.caib.notib.logic.intf.dto.AplicacioApiVersio;
 import es.caib.notib.logic.intf.dto.ArxiuDto;
 import es.caib.notib.logic.intf.service.EnviamentService;
 import es.caib.notib.logic.intf.service.NotificacioService;
@@ -59,7 +58,7 @@ public class ConsultaApiRestV3Controller extends NotificacioApiRestBaseControlle
 			@RequestParam(value = "mida", required = false) Integer mida) {
 
 		var auth = SecurityContextHolder.getContext().getAuthentication();
-		aplicacioService.updateVersioApi(auth.getName(), AplicacioVersio.v3);
+		aplicacioService.updateVersioApi(auth.getName(), AplicacioApiVersio.v3, "/enviaments/{dniTitular}");
 		var location = ServletUriComponentsBuilder.fromServletMapping(request).path(PATH).buildAndExpand().toUri();
 		var basePath = location.toString();
 		var consulta = ApiConsulta.builder().dniTitular(dniTitular).estatFinal(null).basePath(basePath)
@@ -81,7 +80,7 @@ public class ConsultaApiRestV3Controller extends NotificacioApiRestBaseControlle
 			@RequestParam(value = "mida", required = false) Integer mida) {
 
 		var auth = SecurityContextHolder.getContext().getAuthentication();
-		aplicacioService.updateVersioApi(auth.getName(), AplicacioVersio.v3);
+		aplicacioService.updateVersioApi(auth.getName(), AplicacioApiVersio.v3, "/comunicacions/{dniTitular}");
 		var location = ServletUriComponentsBuilder.fromServletMapping(request).path(PATH).buildAndExpand().toUri();
 		var basePath = location.toString();
 		var consulta = ApiConsulta.builder().dniTitular(dniTitular).tipus(EnviamentTipus.COMUNICACIO).estatFinal(null).basePath(basePath)
@@ -102,7 +101,7 @@ public class ConsultaApiRestV3Controller extends NotificacioApiRestBaseControlle
 			@RequestParam(value = "mida", required = false) Integer mida) {
 
 		var auth = SecurityContextHolder.getContext().getAuthentication();
-		aplicacioService.updateVersioApi(auth.getName(), AplicacioVersio.v3);
+		aplicacioService.updateVersioApi(auth.getName(), AplicacioApiVersio.v3, "/notificacions/{dniTitular}");
 		var location = ServletUriComponentsBuilder.fromServletMapping(request).path(PATH).buildAndExpand().toUri();
 		var basePath = location.toString();
 		var consulta = ApiConsulta.builder().dniTitular(dniTitular).tipus(EnviamentTipus.NOTIFICACIO).estatFinal(null).basePath(basePath)
@@ -127,7 +126,7 @@ public class ConsultaApiRestV3Controller extends NotificacioApiRestBaseControlle
 			@RequestParam(value = "mida", required = false) Integer mida) {
 
 		var auth = SecurityContextHolder.getContext().getAuthentication();
-		aplicacioService.updateVersioApi(auth.getName(), AplicacioVersio.v3);
+		aplicacioService.updateVersioApi(auth.getName(), AplicacioApiVersio.v3, "/enviaments/{dniTitular}/pendents");
 		var location = ServletUriComponentsBuilder.fromServletMapping(request).path(PATH).buildAndExpand().toUri();
 		var basePath = location.toString();
 		var consulta = ApiConsulta.builder().dniTitular(dniTitular).estatFinal(false).basePath(basePath)
@@ -152,7 +151,7 @@ public class ConsultaApiRestV3Controller extends NotificacioApiRestBaseControlle
 			@RequestParam(value = "mida", required = false) Integer mida) {
 
 		var auth = SecurityContextHolder.getContext().getAuthentication();
-		aplicacioService.updateVersioApi(auth.getName(), AplicacioVersio.v3);
+		aplicacioService.updateVersioApi(auth.getName(), AplicacioApiVersio.v3, "/comunicacions/{dniTitular}/pendents");
 		var location = ServletUriComponentsBuilder.fromServletMapping(request).path(PATH).buildAndExpand().toUri();
 		var basePath = location.toString();
 		var consulta = ApiConsulta.builder().dniTitular(dniTitular).tipus(EnviamentTipus.COMUNICACIO).estatFinal(false).basePath(basePath)
@@ -177,7 +176,7 @@ public class ConsultaApiRestV3Controller extends NotificacioApiRestBaseControlle
 			@RequestParam(value = "mida", required = false) Integer mida) {
 
 		var auth = SecurityContextHolder.getContext().getAuthentication();
-		aplicacioService.updateVersioApi(auth.getName(), AplicacioVersio.v3);
+		aplicacioService.updateVersioApi(auth.getName(), AplicacioApiVersio.v3, "/notificacions/{dniTitular}/pendents");
 		var location = ServletUriComponentsBuilder.fromServletMapping(request).path(PATH).buildAndExpand().toUri();
 		var basePath = location.toString();
 		var consulta = ApiConsulta.builder().dniTitular(dniTitular).tipus(EnviamentTipus.NOTIFICACIO).estatFinal(false).basePath(basePath)
@@ -202,7 +201,7 @@ public class ConsultaApiRestV3Controller extends NotificacioApiRestBaseControlle
 			@RequestParam(value = "mida", required = false) Integer mida) {
 
 		var auth = SecurityContextHolder.getContext().getAuthentication();
-		aplicacioService.updateVersioApi(auth.getName(), AplicacioVersio.v3);
+		aplicacioService.updateVersioApi(auth.getName(), AplicacioApiVersio.v3, "/enviaments/{dniTitular}/llegides");
 		var location = ServletUriComponentsBuilder.fromServletMapping(request).path(PATH).buildAndExpand().toUri();
 		var basePath = location.toString();
 		var consulta = ApiConsulta.builder().dniTitular(dniTitular).tipus(EnviamentTipus.COMUNICACIO).estatFinal(true).basePath(basePath)
@@ -227,7 +226,7 @@ public class ConsultaApiRestV3Controller extends NotificacioApiRestBaseControlle
 			@RequestParam(value = "mida", required = false) Integer mida) {
 
 		var auth = SecurityContextHolder.getContext().getAuthentication();
-		aplicacioService.updateVersioApi(auth.getName(), AplicacioVersio.v3);
+		aplicacioService.updateVersioApi(auth.getName(), AplicacioApiVersio.v3, "/comunicacions/{dniTitular}/llegides");
 		var location = ServletUriComponentsBuilder.fromServletMapping(request).path(PATH).buildAndExpand().toUri();
 		var basePath = location.toString();
 		var consulta = ApiConsulta.builder().dniTitular(dniTitular).tipus(EnviamentTipus.COMUNICACIO).estatFinal(true).basePath(basePath)
@@ -252,7 +251,7 @@ public class ConsultaApiRestV3Controller extends NotificacioApiRestBaseControlle
 			@RequestParam(value = "mida", required = false) Integer mida) {
 
 		var auth = SecurityContextHolder.getContext().getAuthentication();
-		aplicacioService.updateVersioApi(auth.getName(), AplicacioVersio.v3);
+		aplicacioService.updateVersioApi(auth.getName(), AplicacioApiVersio.v3, "/notificacions/{dniTitular}/llegides");
 		var location = ServletUriComponentsBuilder.fromServletMapping(request).path(PATH).buildAndExpand().toUri();
 		var basePath = location.toString();
 		var consulta = ApiConsulta.builder().dniTitular(dniTitular).tipus(EnviamentTipus.NOTIFICACIO).estatFinal(true).basePath(basePath)
@@ -269,7 +268,7 @@ public class ConsultaApiRestV3Controller extends NotificacioApiRestBaseControlle
 	public ResponseEntity<Arxiu> getDocument(HttpServletRequest request, @PathVariable Long notificacioId) {
 
 		var auth = SecurityContextHolder.getContext().getAuthentication();
-		aplicacioService.updateVersioApi(auth.getName(), AplicacioVersio.v3);
+		aplicacioService.updateVersioApi(auth.getName(), AplicacioApiVersio.v3, "/document/{notificacioId}");
 		Arxiu document;
 		ArxiuDto arxiu = null;
 		var status = HttpStatus.OK;
@@ -296,7 +295,7 @@ public class ConsultaApiRestV3Controller extends NotificacioApiRestBaseControlle
 	public ResponseEntity<Arxiu> getCertificacio(HttpServletRequest request, @PathVariable Long enviamentId) {
 
 		var auth = SecurityContextHolder.getContext().getAuthentication();
-		aplicacioService.updateVersioApi(auth.getName(), AplicacioVersio.v3);
+		aplicacioService.updateVersioApi(auth.getName(), AplicacioApiVersio.v3, "/certificacio/{enviamentId}");
 		Arxiu certificacio;
 		ArxiuDto arxiu = null;
 		var status = HttpStatus.OK;
@@ -319,7 +318,7 @@ public class ConsultaApiRestV3Controller extends NotificacioApiRestBaseControlle
 	public ResponseEntity<Arxiu> getJustificant(HttpServletRequest request, @PathVariable Long enviamentId) {
 
 		var auth = SecurityContextHolder.getContext().getAuthentication();
-		aplicacioService.updateVersioApi(auth.getName(), AplicacioVersio.v3);
+		aplicacioService.updateVersioApi(auth.getName(), AplicacioApiVersio.v3, "/justificant/{enviamentId}");
 		Arxiu justificant = null;
 		byte[] contingutJustificant = null;
 		var status = HttpStatus.OK;

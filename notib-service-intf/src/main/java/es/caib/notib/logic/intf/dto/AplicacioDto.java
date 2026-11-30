@@ -8,8 +8,6 @@ import org.apache.commons.lang3.builder.ToStringBuilder;
 import lombok.Getter;
 import lombok.Setter;
 
-import javax.persistence.EnumType;
-import javax.persistence.Enumerated;
 import java.time.LocalTime;
 
 /**
@@ -33,7 +31,7 @@ public class AplicacioDto extends AuditoriaDto {
     private Integer maxEnviamentsMinutNoLaboral;
     private Integer maxEnviamentsDiaLaboral;
     private Integer maxEnviamentsDiaNoLaboral;
-	private AplicacioVersio darreraVersioApi;
+	private AplicacioApiVersio darreraVersioApi;
 
 
 	@Override

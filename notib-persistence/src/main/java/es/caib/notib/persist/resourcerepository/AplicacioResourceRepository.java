@@ -9,11 +9,13 @@ import es.caib.notib.persist.resourceentity.AplicacioResourceEntity;
  *
  * @author Límit Tecnologies
  */
-public interface AplicacioResourceRepository extends BaseRepository<AplicacioResourceEntity, Long> {
+	public interface AplicacioResourceRepository extends BaseRepository<AplicacioResourceEntity, Long> {
 
 	AplicacioResourceEntity findByUsuariCodiAndEntitatId(String usuariCodi, Long entitatId);
 
 	AplicacioResourceEntity findByIdNotLikeAndUsuariCodiAndEntitatId(Long id, String usuariCodi, Long entitatId);
+
+	AplicacioResourceEntity findByUsuariCodi(String usuariCodi);
 
 
 }

@@ -12,9 +12,51 @@ databaseChangeLog:
             author: limit
             changes:
                 -   addColumn:
-                        tableName: ${db_prefix}_aplicacio
+                        tableName: ${db_prefix}aplicacio
                         columns:
                             -   column:
                                     name: darrera_versio_api
                                     type: varchar(10 ${varcharUnit})
 
+                -   createTable:
+                        tableName: ${db_prefix}aplicacio_estadistica
+                        columns:
+                            -   column:
+                                    name: id
+                                    type: ${type.pk}
+                                    constraints:
+                                        nullable: false
+                                        primaryKey: true
+                                        primaryKeyName: ${db_prefix}aplicacio_estadistica_pk
+                            -   column:
+                                    name: aplicacio_id
+                                    type: BIGINT
+                                    constraints:
+                                        nullable: false
+                            -   column:
+                                    name: createddate
+                                    type: TIMESTAMP(6)
+                            -   column:
+                                    name: lastmodifieddate
+                                    type: TIMESTAMP(6)
+                            -   column:
+                                    name: lastmodifiedby_codi
+                                    type: varchar(255 ${varcharUnit})
+                            -   column:
+                                    name: createdby_codi
+                                    type: varchar(64 ${varcharUnit})
+                            -   column:
+                                    name: versio_api
+                                    type: varchar(10 ${varcharUnit})
+                            -   column:
+                                    name: url
+                                    type: varchar(255 ${varcharUnit})
+                            -   column:
+                                    name: num_crides
+                                    type: BIGINT
+                            -   addForeignKey:
+                                    baseTableName: ${db_prefix}aplicacio_estadistica
+                                    baseColumnNames: aplicacio_id
+                                    referencedTableName: ${db_prefix}aplicacio
+                                    referencedColumnNames: id
+                                    constraintName: ${db_prefix}aplicacio_estadistica_aplicacio_fk

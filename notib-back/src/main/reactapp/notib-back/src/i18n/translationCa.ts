@@ -77,6 +77,7 @@ const translationCa = {
             pagadorsCie: "Centres d'impressió i ensobrat",
             notificacions: 'Remeses',
             integracions: 'Integracions',
+            aplicacionsEstadistica: 'Estadística aplicacions',
             excepcions: 'Excepcions',
             cache: "Cache d'aplicacions",
             activemq: 'Monitor ActiveMQ',
@@ -1115,6 +1116,12 @@ const translationCa = {
                 excepcioMessage: "Missatge d'excepció:",
                 excepcioStacktrace: 'Stacktrace',
             },
+        },
+        aplicacioEstadistica: {
+            grid: {
+                title: "Estadístiques d'ús de les aplicacions client"
+            }
+
         },
         excepcio: {
             grid: {

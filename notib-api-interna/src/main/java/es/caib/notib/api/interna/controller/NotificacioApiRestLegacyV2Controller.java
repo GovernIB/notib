@@ -10,7 +10,7 @@ import es.caib.notib.client.domini.RespostaConsultaDadesRegistreV2;
 import es.caib.notib.client.domini.RespostaConsultaEstatEnviamentV2;
 import es.caib.notib.client.domini.RespostaConsultaEstatNotificacioV2;
 import es.caib.notib.client.domini.RespostaConsultaJustificantEnviament;
-import es.caib.notib.logic.intf.dto.AplicacioVersio;
+import es.caib.notib.logic.intf.dto.AplicacioApiVersio;
 import es.caib.notib.logic.intf.dto.notificacio.Notificacio;
 import es.caib.notib.logic.intf.service.EnviamentSmService;
 import io.swagger.v3.oas.annotations.Hidden;
@@ -50,7 +50,7 @@ public class NotificacioApiRestLegacyV2Controller extends NotificacioApiRestBase
 	public RespostaAltaV2 alta(@RequestBody Notificacio notificacio) {
 
 		var auth = SecurityContextHolder.getContext().getAuthentication();
-		aplicacioService.updateVersioApi(auth.getName(), AplicacioVersio.LegacyV22);
+		aplicacioService.updateVersioApi(auth.getName(), AplicacioApiVersio.LegacyV22, "/alta");
 		try {
 			var resposta = notificacioServiceWs.altaV2(notificacio);
 //			resposta.getReferenciesAsV1().forEach(r -> enviamentSmService.altaEnviament(r.getReferencia()));
@@ -67,7 +67,7 @@ public class NotificacioApiRestLegacyV2Controller extends NotificacioApiRestBase
 	public RespostaConsultaEstatNotificacioV2 consultaEstatNotificacio(HttpServletRequest request) {
 
 		var auth = SecurityContextHolder.getContext().getAuthentication();
-		aplicacioService.updateVersioApi(auth.getName(), AplicacioVersio.LegacyV22);
+		aplicacioService.updateVersioApi(auth.getName(), AplicacioApiVersio.LegacyV22, "/consultaEstatNotificacio/**");
 		var identificador = extractIdentificador(request);
 		try {
 			if (!identificador.isEmpty()) {
@@ -84,7 +84,7 @@ public class NotificacioApiRestLegacyV2Controller extends NotificacioApiRestBase
 	public RespostaConsultaEstatEnviamentV2 consultaEstatEnviament(HttpServletRequest request) throws UnsupportedEncodingException {
 
 		var auth = SecurityContextHolder.getContext().getAuthentication();
-		aplicacioService.updateVersioApi(auth.getName(), AplicacioVersio.LegacyV22);
+		aplicacioService.updateVersioApi(auth.getName(), AplicacioApiVersio.LegacyV22, "/consultaEstatEnviament/**");
 		var referencia = extractIdentificador(request);
 		try {
 			if (!referencia.isEmpty()) {
@@ -101,7 +101,7 @@ public class NotificacioApiRestLegacyV2Controller extends NotificacioApiRestBase
 	public RespostaConsultaDadesRegistreV2 consultaDadesRegistre(@RequestBody DadesConsulta dadesConsulta) {
 
 		var auth = SecurityContextHolder.getContext().getAuthentication();
-		aplicacioService.updateVersioApi(auth.getName(), AplicacioVersio.LegacyV22);
+		aplicacioService.updateVersioApi(auth.getName(), AplicacioApiVersio.LegacyV22, "/consultaDadesRegistre");
 		try {
 			return notificacioServiceWs.consultaDadesRegistreV2(dadesConsulta);
 		} catch (Exception e) {
@@ -113,7 +113,7 @@ public class NotificacioApiRestLegacyV2Controller extends NotificacioApiRestBase
 	public RespostaConsultaJustificantEnviament consultaJustificantV2(HttpServletRequest request) {
 
 		var auth = SecurityContextHolder.getContext().getAuthentication();
-		aplicacioService.updateVersioApi(auth.getName(), AplicacioVersio.LegacyV22);
+		aplicacioService.updateVersioApi(auth.getName(), AplicacioApiVersio.LegacyV22, "/consultaJustificantNotificacio/**");
 		return consultaJustificant(request);
 	}
 

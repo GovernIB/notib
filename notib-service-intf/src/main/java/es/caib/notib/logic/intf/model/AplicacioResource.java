@@ -9,10 +9,8 @@ import es.caib.notib.logic.intf.base.model.ResourceArtifactType;
 import es.caib.notib.logic.intf.base.model.ResourceReference;
 import es.caib.notib.logic.intf.base.permission.PermissionEnum;
 import es.caib.notib.logic.intf.base.validation.CustomValidation;
-import es.caib.notib.logic.intf.dto.AplicacioVersio;
+import es.caib.notib.logic.intf.dto.AplicacioApiVersio;
 import es.caib.notib.logic.intf.model.validator.entitat.CodiAplicacioNoRepetit;
-import es.caib.notib.logic.intf.model.validator.entitat.CodiDir3EntitatNoRepetit;
-import es.caib.notib.logic.intf.model.validator.entitat.CodiEntitatNoRepetit;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
@@ -33,7 +31,7 @@ import java.time.LocalTime;
 @NoArgsConstructor
 @FieldNameConstants
 @ResourceConfig(
-		descriptionField = AplicacioResource.Fields.callbackUrl,
+		descriptionField = AplicacioResource.Fields.usuariCodi,
 		accessConstraints = {
 			@ResourceAccessConstraint(
 				type = ResourceAccessConstraint.ResourceAccessConstraintType.ROLE,
@@ -85,7 +83,7 @@ public class AplicacioResource extends BaseResource<Long> {
 	@NotNull
 	private Integer maxEnviamentsDiaNoLaboral;
 	private boolean aplicarLimitEnviaments;
-	private AplicacioVersio darreraVersioApi;
+	private AplicacioApiVersio darreraVersioApi;
 
 	@NotNull
 	private ResourceReference<EntitatResource, Long> entitat;

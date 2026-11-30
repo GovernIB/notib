@@ -177,6 +177,14 @@ export const getMenuEntries = (role: string | undefined, t: TFunction): MenuEntr
             hidden: role !== ROLE_SUPER,
         },
         {
+            id: 'aplicacionsEstadistica',
+            title: t('app.menu.aplicacionsEstadistica'),
+            to: '/aplicacionsEstadistica',
+            icon: icons.aplicacionsEstadistica,
+            resourceName: 'aplicacioEstadisticaResource',
+            hidden: role !== ROLE_SUPER,
+        },
+        {
             id: 'excepcions',
             title: t('app.menu.excepcions'),
             to: '/excepcions',

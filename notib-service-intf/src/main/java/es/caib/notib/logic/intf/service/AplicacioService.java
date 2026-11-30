@@ -3,7 +3,7 @@
  */
 package es.caib.notib.logic.intf.service;
 
-import es.caib.notib.logic.intf.dto.AplicacioVersio;
+import es.caib.notib.logic.intf.dto.AplicacioApiVersio;
 import es.caib.notib.logic.intf.dto.ArxiuDto;
 import es.caib.notib.logic.intf.dto.ExcepcioLogDto;
 import es.caib.notib.logic.intf.dto.ProcessosInicialsEnum;
@@ -218,5 +218,5 @@ public interface AplicacioService {
     String getMetriques() throws Exception;
 
 	@PreAuthorize("isAuthenticated()")
-	void updateVersioApi(String usuariCodi, AplicacioVersio versio);
+	void updateVersioApi(String usuariCodi, AplicacioApiVersio versio, String url);
 }

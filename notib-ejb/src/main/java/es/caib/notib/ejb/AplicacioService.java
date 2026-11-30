@@ -3,7 +3,7 @@
  */
 package es.caib.notib.ejb;
 
-import es.caib.notib.logic.intf.dto.AplicacioVersio;
+import es.caib.notib.logic.intf.dto.AplicacioApiVersio;
 import es.caib.notib.logic.intf.dto.ArxiuDto;
 import es.caib.notib.logic.intf.dto.ExcepcioLogDto;
 import es.caib.notib.logic.intf.dto.ProcessosInicialsEnum;
@@ -265,7 +265,7 @@ public class AplicacioService extends AbstractService<es.caib.notib.logic.intf.s
 
 	@Override
     @PermitAll
-	public void updateVersioApi(String usuariCodi, AplicacioVersio versio) {
-		getDelegateService().updateVersioApi(usuariCodi, versio);
+	public void updateVersioApi(String usuariCodi, AplicacioApiVersio versio, String url) {
+		getDelegateService().updateVersioApi(usuariCodi, versio, url);
 	}
 }
