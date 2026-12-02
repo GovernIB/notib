@@ -333,6 +333,7 @@
 									<ul class="dropdown-menu">
 										<li><a id="mo_massiu" href="<c:url value="/massiu/notificacions"> <c:param name="mantenirPaginacio" value="true"/></c:url>"><spring:message code="decorator.menu.callback"/></a></li>
 										<li><a id="mo_integracions" href="<c:url value="/integracio"/>"><spring:message code="decorator.menu.integracions"/></a></li>
+										<li><a id="mo_aplicacions" href="<c:url value="/monitorAplicacions"/>"><spring:message code="decorator.menu.aplicacionsEstadistica"/></a></li>
 										<li><a id="mo_excepcions" href="<c:url value="/excepcio"/>"><spring:message code="decorator.menu.excepcions"/></a></li>
 										<li><a id="mo_metriques" href="<c:url value="/metrics/list"/>"><spring:message code="decorator.menu.metriques"/></a></li>
 										<li><a id="mo_monitor" data-toggle="modal" data-maximized="true" id="botoMonitor" href="<c:url value="/monitor"/>"><spring:message code='monitor.titol' /></a></li>

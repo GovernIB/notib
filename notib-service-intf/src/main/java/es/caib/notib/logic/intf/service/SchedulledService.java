@@ -62,4 +62,6 @@ public interface SchedulledService {
 	void natejarExcepcionsAntigues();
 
 	void enviarAvisosCaducitat();
+
+	void natejarMonitorAplicacions();
 }

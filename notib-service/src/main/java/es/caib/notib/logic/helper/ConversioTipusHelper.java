@@ -16,6 +16,7 @@ import es.caib.notib.logic.intf.dto.CodiValorDto;
 import es.caib.notib.logic.intf.dto.EntitatDto;
 import es.caib.notib.logic.intf.dto.GrupDto;
 import es.caib.notib.logic.intf.dto.IdentificadorTextDto;
+import es.caib.notib.logic.intf.dto.MonitorAplicacioDto;
 import es.caib.notib.logic.intf.dto.NotificacioAuditDto;
 import es.caib.notib.logic.intf.dto.NotificacioEnviamentAuditDto;
 import es.caib.notib.logic.intf.dto.NotificacioEnviamentDto;
@@ -61,6 +62,7 @@ import es.caib.notib.persist.entity.CallbackEntity;
 import es.caib.notib.persist.entity.EntitatEntity;
 import es.caib.notib.persist.entity.EnviamentTableEntity;
 import es.caib.notib.persist.entity.GrupEntity;
+import es.caib.notib.persist.entity.MonitorAplicacioEntity;
 import es.caib.notib.persist.entity.NotificacioEntity;
 import es.caib.notib.persist.entity.NotificacioEnviamentEntity;
 import es.caib.notib.persist.entity.NotificacioEventEntity;
@@ -469,6 +471,15 @@ public class ConversioTipusHelper {
 						dto.setCreatedBy(entity.getCreatedBy().isPresent() ? entity.getCreatedBy().get().getCodi() : null);
 						dto.setLastModifiedBy(entity.getLastModifiedBy().isPresent() ? entity.getLastModifiedBy().get().getCodi() : null);
 						dto.setCreatedDate(Date.from(entity.getCreatedDate().orElseThrow().atZone(ZoneId.systemDefault()).toInstant()));
+				}}).register();
+
+		mapperFactory.classMap(MonitorAplicacioEntity.class, MonitorAplicacioDto.class).byDefault()
+			.customize(new CustomMapper<>() {
+				@Override
+				public void mapAtoB(MonitorAplicacioEntity entity, MonitorAplicacioDto dto, MappingContext context) {
+
+					dto.setCreatedDate(Date.from(entity.getCreatedDate().orElseThrow().atZone(ZoneId.systemDefault()).toInstant()));
+					dto.setLastModifiedDate(Date.from(entity.getLastModifiedDate().orElseThrow().atZone(ZoneId.systemDefault()).toInstant()));
 				}}).register();
 
 		mapperFactory.classMap(NotificacioEnviamentAudit.class, NotificacioEnviamentAuditDto.class).byDefault()

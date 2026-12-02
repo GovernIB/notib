@@ -6,8 +6,12 @@ package es.caib.notib.ejb;
 import es.caib.notib.logic.intf.dto.AplicacioApiVersio;
 import es.caib.notib.logic.intf.dto.ArxiuDto;
 import es.caib.notib.logic.intf.dto.ExcepcioLogDto;
+import es.caib.notib.logic.intf.dto.MonitorAplicacioDto;
+import es.caib.notib.logic.intf.dto.PaginaDto;
+import es.caib.notib.logic.intf.dto.PaginacioParamsDto;
 import es.caib.notib.logic.intf.dto.ProcessosInicialsEnum;
 import es.caib.notib.logic.intf.dto.UsuariDto;
+import es.caib.notib.logic.intf.model.MonitorAplicacioResource;
 import org.springframework.context.annotation.Primary;
 
 import javax.annotation.security.PermitAll;
@@ -267,5 +271,11 @@ public class AplicacioService extends AbstractService<es.caib.notib.logic.intf.s
     @PermitAll
 	public void updateVersioApi(String usuariCodi, AplicacioApiVersio versio, String url) {
 		getDelegateService().updateVersioApi(usuariCodi, versio, url);
+	}
+
+	@Override
+	@RolesAllowed({"NOT_SUPER"})
+	public PaginaDto<MonitorAplicacioDto> findMonitorAplicacions(MonitorAplicacioResource.MonitorAplicacioResourceFilter filtre, PaginacioParamsDto params) {
+		return getDelegateService().findMonitorAplicacions(filtre, params);
 	}
 }

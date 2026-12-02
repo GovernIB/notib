@@ -13,13 +13,13 @@ import javax.persistence.*;
 import java.io.Serializable;
 
 @Entity
-@Table(name = "not_aplicacio_estadistica")
+@Table(name = "not_mon_aplicacio")
 @EntityListeners(AuditingEntityListener.class)
 @Getter
 @Builder
 @NoArgsConstructor
 @AllArgsConstructor
-public class AplicacioEstadisticaEntity extends NotibAuditable<Long> implements Serializable {
+public class MonitorAplicacioEntity extends NotibAuditable<Long> implements Serializable {
 
 	@Enumerated(EnumType.STRING)
 	@Column(name = "versio_api", length = 10)
@@ -33,7 +33,7 @@ public class AplicacioEstadisticaEntity extends NotibAuditable<Long> implements 
 
 	@ManyToOne(optional = false, fetch = FetchType.LAZY)
 	@JoinColumn(name = "aplicacio_id", nullable = false)
-	@ForeignKey(name = "not_aplicacio_estadistica_aplicacio_fk")
+	@ForeignKey(name = "not_mon_aplicacio_aplicacio_fk")
 	private AplicacioEntity aplicacio;
 
 

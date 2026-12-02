@@ -31,7 +31,7 @@ export const icons = {
     pagadorCie: 'mark_as_unread',
     cache: 'sd_storage',
     integracio: 'sync_alt',
-    aplicacionsEstadistica: 'show_chart',
+    monitorAplicacions: 'show_chart',
     metrica: 'bar_chart',
     excepcio: 'bug_report',
     monitorSistema: 'monitor_heart',

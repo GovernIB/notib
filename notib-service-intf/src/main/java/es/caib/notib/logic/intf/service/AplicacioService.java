@@ -6,9 +6,13 @@ package es.caib.notib.logic.intf.service;
 import es.caib.notib.logic.intf.dto.AplicacioApiVersio;
 import es.caib.notib.logic.intf.dto.ArxiuDto;
 import es.caib.notib.logic.intf.dto.ExcepcioLogDto;
+import es.caib.notib.logic.intf.dto.MonitorAplicacioDto;
+import es.caib.notib.logic.intf.dto.PaginaDto;
+import es.caib.notib.logic.intf.dto.PaginacioParamsDto;
 import es.caib.notib.logic.intf.dto.ProcessosInicialsEnum;
 import es.caib.notib.logic.intf.dto.UsuariDto;
 import es.caib.notib.logic.intf.exception.NotFoundException;
+import es.caib.notib.logic.intf.model.MonitorAplicacioResource;
 import org.springframework.security.access.prepost.PreAuthorize;
 
 import java.util.List;
@@ -219,4 +223,7 @@ public interface AplicacioService {
 
 	@PreAuthorize("isAuthenticated()")
 	void updateVersioApi(String usuariCodi, AplicacioApiVersio versio, String url);
+
+	@PreAuthorize("hasRole('NOT_SUPER')")
+	PaginaDto<MonitorAplicacioDto> findMonitorAplicacions(MonitorAplicacioResource.MonitorAplicacioResourceFilter filtre, PaginacioParamsDto params);
 }

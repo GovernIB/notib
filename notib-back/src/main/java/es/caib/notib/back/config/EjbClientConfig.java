@@ -38,8 +38,8 @@ public class EjbClientConfig {
 		return getLocalEjbFactoyBean(AplicacioResourceService.class, true);
 	}
 	@Bean
-	public LocalStatelessSessionProxyFactoryBean aplicacioEstadisticaResourceService() {
-		return getLocalEjbFactoyBean(AplicacioEstadisticaResourceService.class, true);
+	public LocalStatelessSessionProxyFactoryBean monitorAplicacioResourceService() {
+		return getLocalEjbFactoyBean(MonitorAplicacioResourceService.class, true);
 	}
 	@Bean
 	public LocalStatelessSessionProxyFactoryBean avisResourceService() {

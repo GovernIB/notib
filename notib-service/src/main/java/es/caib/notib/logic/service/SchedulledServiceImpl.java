@@ -31,6 +31,7 @@ import es.caib.notib.persist.entity.OrganGestorEntity;
 import es.caib.notib.persist.entity.cie.PagadorCieEntity;
 import es.caib.notib.persist.repository.*;
 import es.caib.notib.persist.repository.monitor.MonitorIntegracioRepository;
+import es.caib.notib.persist.resourcerepository.MonitorAplicacioResourceRepository;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang3.SystemUtils;
 import org.apache.commons.lang3.time.DateUtils;
@@ -121,6 +122,8 @@ public class SchedulledServiceImpl implements SchedulledService {
 	private ComandaListener comandaListener;
 	@Autowired
 	private PagadorCieRepository pagadorCieRepository;
+	@Autowired
+	private MonitorAplicacioResourceRepository monitorAplicacioResourceRepository;
 
 
 	// 1. Actualització dels procediments a partir de la informació de Rolsac
@@ -466,6 +469,18 @@ public class SchedulledServiceImpl implements SchedulledService {
 		List<PagadorCieEntity> cies = pagadorCieRepository.findAllByCaducat(dataInici, dataFi);
 		for (PagadorCieEntity cie: cies) {
 			comandaListener.sendAvisCaducitat(cie);
+		}
+	}
+
+	@Override
+	public void natejarMonitorAplicacions() {
+
+		try {
+			log.info("Netejant la taula not_mon_aplicacio...");
+			monitorAplicacioResourceRepository.deleteAll();
+			log.info("Taula not_aplicacio_estadistica natejada correctament");
+		} catch (Exception ex) {
+			log.error("Error natejant la taula not_mon_aplicacio");
 		}
 	}
 

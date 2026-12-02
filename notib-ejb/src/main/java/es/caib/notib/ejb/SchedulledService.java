@@ -107,4 +107,9 @@ public class SchedulledService extends AbstractService<es.caib.notib.logic.intf.
 		getDelegateService().enviarAvisosCaducitat();
 	}
 
+	@Override
+	public void natejarMonitorAplicacions() {
+		getDelegateService().natejarMonitorAplicacions();
+	}
+
 }

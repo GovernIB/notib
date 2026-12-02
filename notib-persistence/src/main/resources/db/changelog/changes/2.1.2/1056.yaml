@@ -19,7 +19,7 @@ databaseChangeLog:
                                     type: varchar(10 ${varcharUnit})
 
                 -   createTable:
-                        tableName: ${db_prefix}aplicacio_estadistica
+                        tableName: ${db_prefix}mon_aplicacio
                         columns:
                             -   column:
                                     name: id
@@ -27,7 +27,7 @@ databaseChangeLog:
                                     constraints:
                                         nullable: false
                                         primaryKey: true
-                                        primaryKeyName: ${db_prefix}aplicacio_estadistica_pk
+                                        primaryKeyName: ${db_prefix}mon_aplicacio_pk
                             -   column:
                                     name: aplicacio_id
                                     type: BIGINT
@@ -55,8 +55,12 @@ databaseChangeLog:
                                     name: num_crides
                                     type: BIGINT
                             -   addForeignKey:
-                                    baseTableName: ${db_prefix}aplicacio_estadistica
+                                    baseTableName: ${db_prefix}mon_aplicacio
                                     baseColumnNames: aplicacio_id
                                     referencedTableName: ${db_prefix}aplicacio
                                     referencedColumnNames: id
-                                    constraintName: ${db_prefix}aplicacio_estadistica_aplicacio_fk
+                                    constraintName: ${db_prefix}mon_aplicacio_aplicacio_fk
+                - sql:
+                      "INSERT INTO ${db_prefix}CONFIG (ID, KEY, VALUE, DESCRIPTION, GROUP_CODE, POSITION, JBOSS_PROPERTY, TYPE_CODE, CONFIGURABLE, CONFIG_GROUP_ID, CONFIG_TYPE_ID)
+                                                   VALUES (${db_prefix}HIBERNATE_SEQ.NEXTVAL, 'es.caib.notib.plugin.netejar.aplicacions.estadistica.cron', '0 0 16 * * 1', 'Especificar l''expressió cron indicant la freqüencia en que s''ha de natejar la taula del monitor d''aplicacions', 'SCHEDULLED', 1, 0, 'CRON', 0,
+                                                   (SELECT ID FROM ${db_prefix}CONFIG_GROUP g WHERE g.code = 'SCHEDULLED'), (SELECT ID FROM ${db_prefix}CONFIG_TYPE t WHERE t.code = 'CRON') );"

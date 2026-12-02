@@ -31,7 +31,7 @@ import Accessibilitat from "./pages/Accesibilitat.tsx";
 import Sitemap from "./pages/Sitemap.tsx";
 import ProtectedRoute from "./components/ProtectedRoute.tsx";
 import {ExcepcioGrid} from "./pages/excepcio/ExcepcioGrid.tsx";
-import AplicacionsEstadistica from "./pages/aplicacionsEstadistica/aplicacionsEstadistica.tsx";
+import MonitorAplicacions from "./pages/monitorAplicacions/monitorAplicacions.tsx";
 
 export const router = createBrowserRouter(
     [
@@ -234,12 +234,12 @@ export const router = createBrowserRouter(
                     ],
                 },
                 {
-                    element: <ProtectedRoute pantalla="aplicacionsEstadistica" />,
+                    element: <ProtectedRoute pantalla="monitorAplicacions" />,
                     children: [
                         {
-                            path: 'aplicacionsEstadistica',
+                            path: 'monitorAplicacions',
                             children: [
-                                { index: true, element: <AplicacionsEstadistica /> },
+                                { index: true, element: <MonitorAplicacions /> },
                             ],
                         },
                     ],

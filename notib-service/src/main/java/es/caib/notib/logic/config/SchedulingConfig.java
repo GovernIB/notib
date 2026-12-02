@@ -52,6 +52,7 @@ public class SchedulingConfig implements SchedulingConfigurer {
     private static String ENVIAR_CORREUS_AGRUPATS_DEFCRON = "0 00 21 * * *";
     private static String EXCEPCIONS_NETEJA_DEFCRON = "0 0 3 * * SAT";
     private static String AVISOS_CADUCITAT_DEFCRON = "0 0 0 * * *";
+    private static String NATEJAR_APLICACIONS_ESTADISTICA_DEFCRON = "0 0 16 * * 1";
 
     private static Integer CALLBACK_CLIENT = 0;
     private static Integer CERT_DEH = 1;
@@ -246,6 +247,14 @@ public class SchedulingConfig implements SchedulingConfigurer {
 			(Supplier<SchedulledService> s) -> s.get().enviarAvisosCaducitat(),
 			PropertiesConstants.AVISOS_CADUCITAT_CRON,
 			AVISOS_CADUCITAT_DEFCRON);
+		// 16. Natejar taula not_aplicacio_estadistica
+		/////////////////////////////////////////////////////////////////////////
+		registerCronTask(
+			"natejarAplicacionsEstadistica",
+			schedulledServiceSupplier,
+			(Supplier<SchedulledService> s) -> s.get().natejarMonitorAplicacions(),
+			PropertiesConstants.NATEJAR_APLICACIONS_ESTADISTICA_CRON,
+			NATEJAR_APLICACIONS_ESTADISTICA_DEFCRON);
 
     }
 

@@ -177,11 +177,11 @@ export const getMenuEntries = (role: string | undefined, t: TFunction): MenuEntr
             hidden: role !== ROLE_SUPER,
         },
         {
-            id: 'aplicacionsEstadistica',
-            title: t('app.menu.aplicacionsEstadistica'),
-            to: '/aplicacionsEstadistica',
-            icon: icons.aplicacionsEstadistica,
-            resourceName: 'aplicacioEstadisticaResource',
+            id: 'monitorAplicacions',
+            title: t('app.menu.monitorAplicacions'),
+            to: '/monitorAplicacions',
+            icon: icons.monitorAplicacions,
+            resourceName: 'monitorAplicacioResource',
             hidden: role !== ROLE_SUPER,
         },
         {

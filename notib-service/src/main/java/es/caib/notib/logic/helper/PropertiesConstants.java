@@ -64,4 +64,6 @@ public class PropertiesConstants {
 
 	public static final String AVISOS_CADUCITAT_CRON = "es.caib.notib.plugin.comanda.avisos.cie.caducat.cron";
 	public static final String AVISOS_CADUCITAT_DIES = "es.caib.notib.plugin.comanda.avisos.cie.caducat.dies";
+
+	public static final String NATEJAR_APLICACIONS_ESTADISTICA_CRON = "es.caib.notib.plugin.netejar.aplicacions.estadistica.cron";
 }

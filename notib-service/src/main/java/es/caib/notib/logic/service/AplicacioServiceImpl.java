@@ -18,22 +18,28 @@ import es.caib.notib.logic.helper.ConversioTipusHelper;
 import es.caib.notib.logic.helper.ExcepcioLogHelper;
 import es.caib.notib.logic.helper.MessageHelper;
 import es.caib.notib.logic.helper.MetricsHelper;
+import es.caib.notib.logic.helper.PaginacioHelper;
 import es.caib.notib.logic.intf.dto.AplicacioApiVersio;
 import es.caib.notib.logic.intf.dto.ArxiuDto;
 import es.caib.notib.logic.intf.dto.ExcepcioLogDto;
+import es.caib.notib.logic.intf.dto.MonitorAplicacioDto;
+import es.caib.notib.logic.intf.dto.PaginaDto;
+import es.caib.notib.logic.intf.dto.PaginacioParamsDto;
 import es.caib.notib.logic.intf.dto.ProcessosInicialsEnum;
 import es.caib.notib.logic.intf.dto.UsuariDto;
 import es.caib.notib.logic.intf.exception.NotFoundException;
+import es.caib.notib.logic.intf.model.MonitorAplicacioResource;
 import es.caib.notib.logic.intf.service.AplicacioService;
 import es.caib.notib.logic.objectes.LoggingTipus;
 import es.caib.notib.logic.utils.NotibLogger;
 import es.caib.notib.persist.entity.UsuariEntity;
 import es.caib.notib.persist.repository.AplicacioRepository;
+import es.caib.notib.persist.repository.MonitorAplicacioRepository;
 import es.caib.notib.persist.repository.ProcessosInicialsRepository;
 import es.caib.notib.persist.repository.UsuariRepository;
 import es.caib.notib.persist.repository.acl.AclSidRepository;
-import es.caib.notib.persist.resourceentity.AplicacioEstadisticaResourceEntity;
-import es.caib.notib.persist.resourcerepository.AplicacioEstadisticaResourceRepository;
+import es.caib.notib.persist.resourceentity.MonitorAplicacioResourceEntity;
+import es.caib.notib.persist.resourcerepository.MonitorAplicacioResourceRepository;
 import es.caib.notib.persist.resourcerepository.AplicacioResourceRepository;
 import es.caib.notib.plugin.SistemaExternException;
 import es.caib.notib.plugin.usuari.DadesUsuari;
@@ -62,6 +68,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.util.ArrayList;
+import java.util.Calendar;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -87,7 +94,9 @@ public class AplicacioServiceImpl implements AplicacioService {
 	@Autowired
 	private AplicacioResourceRepository aplicacioResourceRepository;
 	@Autowired
-	private AplicacioEstadisticaResourceRepository aplicacioEstadisticaResourceRepository;
+	private MonitorAplicacioRepository monitorAplicacioRepository;
+	@Autowired
+	private MonitorAplicacioResourceRepository monitorAplicacioResourceRepository;
 	@Autowired
 	private AclSidRepository aclSidRepository;
 	@Autowired
@@ -114,6 +123,8 @@ public class AplicacioServiceImpl implements AplicacioService {
 	private SchedulingConfig schedulingConfig;
 	@Autowired
 	private Optional<BrokerService> brokerService;
+	@Autowired
+	private PaginacioHelper paginacioHelper;
 
     @Autowired
     private MeterRegistry meterRegistry;
@@ -684,24 +695,50 @@ public class AplicacioServiceImpl implements AplicacioService {
 			var aplicacio = aplicacioRepository.findByUsuariCodi(usuariCodi);
 			aplicacio.updateDarreraVersio(versio);
 
-			var estadistica = aplicacioEstadisticaResourceRepository.findByAplicacioUsuariCodiAndUrlAndVersioApi(usuariCodi, url, versio);
+			var estadistica = monitorAplicacioResourceRepository.findByAplicacioUsuariCodiAndUrlAndVersioApi(usuariCodi, url, versio);
 			if (estadistica.isPresent()) {
 				var entitat = estadistica.get();
 				entitat.setNumCrides(entitat.getNumCrides() == null ? 1 : entitat.getNumCrides() + 1);
-				aplicacioEstadisticaResourceRepository.save(entitat);
+				monitorAplicacioResourceRepository.save(entitat);
 				return;
 			}
 			var aplicacioResource = aplicacioResourceRepository.findByUsuariCodi(usuariCodi);
-			var nova = new AplicacioEstadisticaResourceEntity();
+			var nova = new MonitorAplicacioResourceEntity();
 			nova.setAplicacio(aplicacioResource);
 			nova.setVersioApi(versio);
 			nova.setUrl(url);
 			nova.setNumCrides(1L);
-			aplicacioEstadisticaResourceRepository.save(nova);
+			monitorAplicacioResourceRepository.save(nova);
 		} catch (Exception ex) {
 			log.error("Error actualitzant la versio de l'API emprada per l'aplicacio client: " + usuariCodi + " versio: " + versio, ex);
 		}
 
+	}
+
+	@Override
+	public PaginaDto<MonitorAplicacioDto> findMonitorAplicacions(MonitorAplicacioResource.MonitorAplicacioResourceFilter filtre, PaginacioParamsDto paginacioParams) {
+
+		if (filtre.getCreatedDateFinal() != null) {
+			Calendar cal = Calendar.getInstance();
+			cal.setTime(filtre.getCreatedDateFinal());
+			cal.set(Calendar.HOUR_OF_DAY, 23);
+			cal.set(Calendar.MINUTE, 59);
+			cal.set(Calendar.SECOND, 59);
+			cal.set(Calendar.MILLISECOND, 999);
+			filtre.setCreatedDateFinal(cal.getTime());
+		}
+		if (filtre.getLastModifiedDateFinal() != null) {
+			Calendar cal = Calendar.getInstance();
+			cal.setTime(filtre.getLastModifiedDateFinal());
+			cal.set(Calendar.HOUR_OF_DAY, 23);
+			cal.set(Calendar.MINUTE, 59);
+			cal.set(Calendar.SECOND, 59);
+			cal.set(Calendar.MILLISECOND, 999);
+			filtre.setLastModifiedDateFinal(cal.getTime());
+		}
+		var params = paginacioHelper.toSpringDataPageable(paginacioParams);
+		var aplicacions = monitorAplicacioRepository.findByFiltres(filtre, params);
+		return paginacioHelper.toPaginaDto(aplicacions, MonitorAplicacioDto.class);
 	}
 
 	private String formatEvent(RecordedEvent event) {

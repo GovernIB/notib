@@ -2,7 +2,7 @@ package es.caib.notib.persist.resourceentity;
 
 import es.caib.notib.logic.intf.base.config.BaseConfig;
 import es.caib.notib.logic.intf.dto.AplicacioApiVersio;
-import es.caib.notib.logic.intf.model.AplicacioEstadisticaResource;
+import es.caib.notib.logic.intf.model.MonitorAplicacioResource;
 import lombok.Builder;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -13,11 +13,11 @@ import javax.persistence.*;
 import java.io.Serializable;
 
 @Entity
-@Table(name = BaseConfig.DB_PREFIX + "aplicacio_estadistica")
+@Table(name = BaseConfig.DB_PREFIX + "mon_aplicacio")
 @Getter
 @Setter
 @NoArgsConstructor
-public class AplicacioEstadisticaResourceEntity extends BaseAuditableResourceEntity<AplicacioEstadisticaResource> implements Serializable {
+public class MonitorAplicacioResourceEntity extends BaseAuditableResourceEntity<MonitorAplicacioResource> implements Serializable {
 
 	@Enumerated(EnumType.STRING)
 	@Column(name = "versio_api", length = 10)
@@ -29,11 +29,11 @@ public class AplicacioEstadisticaResourceEntity extends BaseAuditableResourceEnt
 
 	@ManyToOne(optional = false, fetch = FetchType.LAZY)
 	@JoinColumn(name = "aplicacio_id", nullable = false)
-	@ForeignKey(name = BaseConfig.DB_PREFIX + "aplicacio_estadistica_aplicacio_fk")
+	@ForeignKey(name = BaseConfig.DB_PREFIX + "mon_aplicacio_aplicacio_fk")
 	private AplicacioResourceEntity aplicacio;
 
 	@Builder
-	public AplicacioEstadisticaResourceEntity(AplicacioEstadisticaResource resource, AplicacioResourceEntity aplicacio) {
+	public MonitorAplicacioResourceEntity(MonitorAplicacioResource resource, AplicacioResourceEntity aplicacio) {
 
 		this.versioApi = resource.getVersioApi();
 		this.url = resource.getUrl();

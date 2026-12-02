@@ -2,7 +2,7 @@ package es.caib.notib.back.resourcecontroller;
 
 import es.caib.notib.back.base.controller.BaseMutableResourceController;
 import es.caib.notib.logic.intf.base.config.BaseConfig;
-import es.caib.notib.logic.intf.model.AplicacioEstadisticaResource;
+import es.caib.notib.logic.intf.model.MonitorAplicacioResource;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -12,7 +12,7 @@ import org.springframework.web.bind.annotation.RestController;
  * @author Límit Tecnologies
  */
 @RestController
-@RequestMapping(BaseConfig.API_PATH + "/aplicacionsEstadistica")
-public class AplicacioEstadisticaResourceController extends BaseMutableResourceController<AplicacioEstadisticaResource, Long> {
+@RequestMapping(BaseConfig.API_PATH + "/monitorAplicacions")
+public class MonitorAplicacioResourceController extends BaseMutableResourceController<MonitorAplicacioResource, Long> {
 
 }
