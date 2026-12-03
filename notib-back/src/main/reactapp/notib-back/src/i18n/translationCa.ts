@@ -77,7 +77,7 @@ const translationCa = {
             pagadorsCie: "Centres d'impressió i ensobrat",
             notificacions: 'Remeses',
             integracions: 'Integracions',
-            monitorAplicacios: 'Aplicacions',
+            monitorAplicacions: 'Aplicacions',
             excepcions: 'Excepcions',
             cache: "Cache d'aplicacions",
             activemq: 'Monitor ActiveMQ',
