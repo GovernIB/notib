@@ -7,6 +7,7 @@ import { icons } from '../../utils/icons';
 import type { PropietatItem } from './PropietatsTypes';
 import { TIPUS_CONTRASENYA, getFieldFromItem } from './PropietatsUtils';
 import { TextHighlight } from './TextHighlight';
+import { CampNoEditable } from './CampNoEditable';
 import { usePropietatsDialog } from './PropietatsDialog';
 
 type PropsListItemProps = {
@@ -17,7 +18,7 @@ type PropsListItemProps = {
  * Fila d'una propietat: descripció, camp de valor segons el tipus i les accions disponibles.
  *
  * - Les propietats del fitxer de propietats del servidor (`jbossProperty`) es mostren en només
- *   lectura, amb el valor efectiu.
+ *   lectura, amb el valor efectiu, fons gris i un cadenat (veure `CampNoEditable`).
  * - Els botons de desfer i desar només estan habilitats si el valor s'ha modificat.
  * - Les propietats configurables per entitat tenen un botó que obre el diàleg amb els seus valors.
  */
@@ -27,7 +28,7 @@ const PropsListItem: React.FC<PropsListItemProps> = ({ highlight }) => {
     const item = data as PropietatItem;
     const { handleOpen, dialog } = usePropietatsDialog();
 
-    const disabled = item.jbossProperty;
+    const readOnly = item.jbossProperty;
     const password = item.configTypeCode === TIPUS_CONTRASENYA;
     const decimalScale = item.configTypeCode === 'INT' ? 0 : undefined;
     const field = getFieldFromItem(item, t);
@@ -47,6 +48,30 @@ const PropsListItem: React.FC<PropsListItemProps> = ({ highlight }) => {
         apiRef.current?.revert(true);
     };
 
+    const camp = (
+        <FormField
+            field={field}
+            name={'value'}
+            value={field.value}
+            inline
+            decimalScale={decimalScale}
+            readOnly={readOnly}
+            componentProps={{
+                ...(ambEtiqueta && { id: inputId }),
+                type: password ? 'password' : field.type,
+                autoComplete: password ? 'new-password' : undefined,
+                helperText: (
+                    <TextHighlight
+                        text={item.key}
+                        component="span"
+                        match={highlight}
+                        ignoreCase
+                    />
+                ),
+            }}
+        />
+    );
+
     return (
         <Grid container spacing={2} sx={{ width: '100%' }}>
             <Grid size={4.5}>
@@ -64,31 +89,15 @@ const PropsListItem: React.FC<PropsListItemProps> = ({ highlight }) => {
                 )}
             </Grid>
             <Grid size={6.5}>
-                <FormField
-                    field={field}
-                    name={'value'}
-                    value={field.value}
-                    inline
-                    decimalScale={decimalScale}
-                    disabled={disabled}
-                    componentProps={{
-                        ...(ambEtiqueta && { id: inputId }),
-                        type: password ? 'password' : field.type,
-                        autoComplete: password ? 'new-password' : undefined,
-                        helperText: (
-                            <TextHighlight
-                                text={item.key}
-                                component="span"
-                                match={highlight}
-                                ignoreCase
-                            />
-                        ),
-                    }}
-                />
+                {readOnly ? (
+                    <CampNoEditable motiu={t('page.propietats.noEditable')}>{camp}</CampNoEditable>
+                ) : (
+                    camp
+                )}
             </Grid>
             <Grid size={1}>
                 <Box sx={{ display: 'flex', justifyContent: 'end' }}>
-                    {!disabled && (
+                    {!readOnly && (
                         <>
                             <IconButton
                                 title={t('common.undo')}

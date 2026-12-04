@@ -294,6 +294,7 @@ const translationCa = {
         propietats: {
             title: 'Propietats de configuració',
             empty: 'No hi ha propietats',
+            noEditable: 'No editable: el valor es defineix als fitxers de propietats del servidor',
             entitats: {
                 label: 'Valors per entitat',
             },

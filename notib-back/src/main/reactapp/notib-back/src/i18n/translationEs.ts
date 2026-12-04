@@ -275,6 +275,7 @@ const translationEs = {
         propietats: {
             title: 'Propiedades de configuración',
             empty: 'No hay propiedades',
+            noEditable: 'No editable: el valor se define en los ficheros de propiedades del servidor',
             entitats: {
                 label: 'Valores por entidad',
             },
