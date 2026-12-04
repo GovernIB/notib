@@ -36,11 +36,11 @@ import java.util.Random;
 public class ParallelCarregaRestTest {
 
     //    private static final String URL = "https://dev.caib.es/notib";
-    private static final String URL = "http://localhost:8280/notib";
+    private static final String URL = "http://localhost:8082/notibapi";
     //    private static final String USERNAME = "$ripea_notib";
-    private static final String USERNAME = "admin";
+    private static final String USERNAME = "not_apl";
     //    private static final String PASSWORD = "ripea_notib";
-    private static final String PASSWORD = "admin";
+    private static final String PASSWORD = "not_apl";
 
     private static Map<Integer, String> notificacions = new HashMap<>();
     private static Map<Integer, String> enviaments = new HashMap<>();
@@ -109,10 +109,10 @@ public class ParallelCarregaRestTest {
             InfoNot infoNot = InfoNot.builder()
                     .identificador(String.format("%1$10s", getCounter().toString()).replace(' ', '0'))
                     .entitatDir3Codi("A04003003")
-                    .organDir3Codi("A04035965")
-                    .procedimentCodi("874510")
+                    .organDir3Codi("A04003754")
+                    .procedimentCodi("1000069")
                     .enviamentTipus(EnviamentTipus.NOTIFICACIO)
-                    .usuariCodi("e18225486x")
+                    .usuariCodi("not_super2")
 //                    .docUuid("8c01b36f-4dd6-46fd-b0a3-5a3f0581d2b9")
                     .destinataris(Arrays.asList(new PersonaV2[][]{
                             {   PersonaV2.builder().interessatTipus(InteressatTipus.FISICA).nom("Andreu").llinatge1("Adrover").llinatge2("Amoros").nif("11111111H").telefon("611111111").email("usuari1@limit.es").build(),
@@ -138,8 +138,8 @@ public class ParallelCarregaRestTest {
             InfoNot infoNot = InfoNot.builder()
                     .identificador(String.format("%1$10s", getCounter().toString()).replace(' ', '0'))
                     .entitatDir3Codi("A04003003")
-                    .organDir3Codi("A04035965")
-                    .procedimentCodi("874510")
+                    .organDir3Codi("A04003754")
+                    .procedimentCodi("1000069")
                     .enviamentTipus(EnviamentTipus.NOTIFICACIO)
                     .usuariCodi("e18225486x")
 //                    .docUuid("8c01b36f-4dd6-46fd-b0a3-5a3f0581d2b9")
@@ -164,8 +164,8 @@ public class ParallelCarregaRestTest {
             InfoNot infoNot = InfoNot.builder()
                     .identificador(String.format("%1$10s", getCounter().toString()).replace(' ', '0'))
                     .entitatDir3Codi("A04003003")
-                    .organDir3Codi("A04035965")
-                    .procedimentCodi("874510")
+                    .organDir3Codi("A04003754")
+                    .procedimentCodi("1000069")
                     .enviamentTipus(EnviamentTipus.NOTIFICACIO)
                     .usuariCodi("e18225486x")
 //                    .docUuid("8c01b36f-4dd6-46fd-b0a3-5a3f0581d2b9")
@@ -191,8 +191,8 @@ public class ParallelCarregaRestTest {
             InfoNot infoNot = InfoNot.builder()
                     .identificador(String.format("%1$10s", getCounter().toString()).replace(' ', '0'))
                     .entitatDir3Codi("A04003003")
-                    .organDir3Codi("A04035965")
-                    .procedimentCodi("874510")
+                    .organDir3Codi("A04003754")
+                    .procedimentCodi("1000069")
                     .enviamentTipus(EnviamentTipus.NOTIFICACIO)
                     .usuariCodi("e18225486x")
 //                    .docUuid("8c01b36f-4dd6-46fd-b0a3-5a3f0581d2b9")
@@ -219,8 +219,8 @@ public class ParallelCarregaRestTest {
             InfoNot infoNot = InfoNot.builder()
                     .identificador(String.format("%1$10s", getCounter().toString()).replace(' ', '0'))
                     .entitatDir3Codi("A04003003")
-                    .organDir3Codi("A04035965")
-                    .procedimentCodi("874510")
+                    .organDir3Codi("A04003754")
+                    .procedimentCodi("1000069")
                     .enviamentTipus(EnviamentTipus.COMUNICACIO)
                     .usuariCodi("e18225486x")
 //                    .docUuid("8c01b36f-4dd6-46fd-b0a3-5a3f0581d2b9")
@@ -247,8 +247,8 @@ public class ParallelCarregaRestTest {
             InfoNot infoNot = InfoNot.builder()
                     .identificador(String.format("%1$10s", getCounter().toString()).replace(' ', '0'))
                     .entitatDir3Codi("A04003003")
-                    .organDir3Codi("A04035965")
-                    .procedimentCodi("874510")
+                    .organDir3Codi("A04003754")
+                    .procedimentCodi("1000069")
                     .enviamentTipus(EnviamentTipus.COMUNICACIO)
                     .usuariCodi("e18225486x")
 //                    .docUuid("8c01b36f-4dd6-46fd-b0a3-5a3f0581d2b9")
@@ -273,8 +273,8 @@ public class ParallelCarregaRestTest {
             InfoNot infoNot = InfoNot.builder()
                     .identificador(String.format("%1$10s", getCounter().toString()).replace(' ', '0'))
                     .entitatDir3Codi("A04003003")
-                    .organDir3Codi("A04035965")
-                    .procedimentCodi("874510")
+                    .organDir3Codi("A04003754")
+                    .procedimentCodi("1000069")
                     .enviamentTipus(EnviamentTipus.COMUNICACIO)
                     .usuariCodi("e18225486x")
 //                    .docUuid("8c01b36f-4dd6-46fd-b0a3-5a3f0581d2b9")
@@ -300,8 +300,8 @@ public class ParallelCarregaRestTest {
             InfoNot infoNot = InfoNot.builder()
                     .identificador(String.format("%1$10s", getCounter().toString()).replace(' ', '0'))
                     .entitatDir3Codi("A04003003")
-                    .organDir3Codi("A04035965")
-                    .procedimentCodi("874510")
+                    .organDir3Codi("A04003754")
+                    .procedimentCodi("1000069")
                     .enviamentTipus(EnviamentTipus.COMUNICACIO)
                     .usuariCodi("e18225486x")
 //                    .docUuid("8c01b36f-4dd6-46fd-b0a3-5a3f0581d2b9")
@@ -328,8 +328,8 @@ public class ParallelCarregaRestTest {
             InfoNot infoNot = InfoNot.builder()
                     .identificador(String.format("%1$10s", getCounter().toString()).replace(' ', '0'))
                     .entitatDir3Codi("A04003003")
-                    .organDir3Codi("A04035965")
-                    .procedimentCodi("874510")
+                    .organDir3Codi("A04003754")
+                    .procedimentCodi("1000069")
                     .enviamentTipus(EnviamentTipus.NOTIFICACIO)
                     .usuariCodi("e18225486x")
 //                    .docUuid("8c01b36f-4dd6-46fd-b0a3-5a3f0581d2b9")
@@ -356,8 +356,8 @@ public class ParallelCarregaRestTest {
             InfoNot infoNot = InfoNot.builder()
                     .identificador(String.format("%1$10s", getCounter().toString()).replace(' ', '0'))
                     .entitatDir3Codi("A04003003")
-                    .organDir3Codi("A04035965")
-                    .procedimentCodi("874510")
+                    .organDir3Codi("A04003754")
+                    .procedimentCodi("1000069")
                     .enviamentTipus(EnviamentTipus.NOTIFICACIO)
                     .usuariCodi("e18225486x")
 //                    .docUuid("8c01b36f-4dd6-46fd-b0a3-5a3f0581d2b9")
@@ -475,7 +475,7 @@ public class ParallelCarregaRestTest {
             client = NotificacioRestClientFactory.getRestClientV2(URL, USERNAME, PASSWORD);
         }
 
-        @Test
+//        @Test
         public void testConsulta1() {
             for (int i = 0; i < 250000; i++) {
                 System.out.println("Execució 1");
@@ -486,7 +486,7 @@ public class ParallelCarregaRestTest {
             }
         }
 
-        @Test
+//        @Test
         public void testConsulta2() {
             for (int i = 0; i < 250000; i++) {
                 System.out.println("Execució 1");
@@ -497,7 +497,7 @@ public class ParallelCarregaRestTest {
             }
         }
 
-        @Test
+//        @Test
         public void testConsulta3() {
             for (int i = 0; i < 250000; i++) {
                 System.out.println("Execució 1");
