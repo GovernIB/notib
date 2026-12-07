@@ -1819,8 +1819,13 @@ public abstract class BaseReadonlyResourceController<R extends Resource<? extend
 		HttpHeaders headers = new HttpHeaders();
 		headers.set("Content-Disposition", "attachment; filename=" + file.getName());
 		headers.set("Access-Control-Expose-Headers", "Content-Disposition");
+		headers.set("X-Content-Type-Options", "nosniff");
+		String contentType = file.getContentType() != null ? file.getContentType() : "application/octet-stream";
+		if ("image/svg+xml".equalsIgnoreCase(contentType)) {
+			headers.set("Content-Security-Policy", "default-src 'none'; script-src 'none'; object-src 'none'; base-uri 'none';");
+		}
 		bodyBuilder.headers(headers);
-		MediaType mediaType = file.getContentType() != null ? MediaType.valueOf(file.getContentType()) : MediaType.APPLICATION_OCTET_STREAM;
+		MediaType mediaType = MediaType.valueOf(contentType);
 		bodyBuilder.contentType(mediaType);
 		if (file.getContent() != null) {
 			bodyBuilder.contentLength(file.getContent().length);

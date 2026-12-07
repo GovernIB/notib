@@ -74,21 +74,22 @@ type GridFormField = FormFieldProps & {
     digitsOnly?: boolean,
 }
 
-export const FileFormField = (props:GridFormField) => {
+export const FileFormField = (props: GridFormField & { maxSize?: number }) => {
     const { t } = useTranslation();
     const { value: user } = useUserSession()
-    const maxSize =  useMemo(()=>user?.sessionScope?.maxUploadFileSize || 0,[user?.sessionScope?.maxUploadFileSize]);
+    const { maxSize: propMaxSize, ...rest } = props;
+    const maxSize = propMaxSize ?? user?.sessionScope?.maxUploadFileSize ?? 0;
     const mssg = useMemo(()=>t('page.contingut.alert.fileSize', {maxSize: formatByteCount(maxSize)}),[t, maxSize]);
 
     const adjuntValidator = (value: any) => {
-        if (value && value.contentLength >= maxSize) {
+        if (maxSize > 0 && value && value.contentLength >= maxSize) {
             return [{
                 field: props.name,
                 message: mssg
             }];
         }
     }
-    return <GridFormField {...props} size={6} componentProps={{...(props?.componentProps ?? {}), title: mssg}} type={"file"} validator={adjuntValidator}/>
+    return <GridFormField {...rest} size={6} componentProps={{...(rest?.componentProps ?? {}), title: mssg}} type={"file"} validator={adjuntValidator}/>
 }
 
 

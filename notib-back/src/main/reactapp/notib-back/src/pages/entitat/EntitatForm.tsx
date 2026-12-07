@@ -82,6 +82,7 @@ const useEntitatId = () => {
 const EntitatFormTabPersonalitzar: React.FC = () => {
 
     const { t } = useTranslation();
+    const maxSize = 500 * 1024;
     return (
         <Paper variant="outlined" sx={{ p: 2, pt: 1 }}>
             <Typography variant="h6" gutterBottom>{t('page.entitats.form.personalitzar.capsalera')}</Typography>
@@ -89,16 +90,16 @@ const EntitatFormTabPersonalitzar: React.FC = () => {
                 <Grid size={12}>
                     <Typography sx={{ borderBottom: '1px solid gray', mt: 2, mb: 1 }}>{t('page.entitats.form.personalitzar.temaClar')}</Typography>
                 </Grid>
-                <FileFormField name={'logoImgFile'} />
-                <FileFormField name={'faviconImgFile'} />
+                <FileFormField name={'logoImgFile'} maxSize={maxSize} />
+                <FileFormField name={'faviconImgFile'} maxSize={maxSize} />
                 <GridFormField name={'capsaleraColorFons'} type={'color'} size={6} />
                 <GridFormField name={'capsaleraColorLletra'} type={'color'} size={6}/>
 
                 <Grid size={12}>
                     <Typography sx={{ borderBottom: '1px solid gray', mt: 2, mb: 1 }}>{t('page.entitats.form.personalitzar.temaFosc')}</Typography>
                 </Grid>
-                <FileFormField name={'blackLogoImgFile'} />
-                <FileFormField name={'blackFaviconImgFile'} />
+                <FileFormField name={'blackLogoImgFile'} maxSize={maxSize} />
+                <FileFormField name={'blackFaviconImgFile'} maxSize={maxSize} />
                 <GridFormField name={'blackCapsaleraColorFons'} type={'color'} size={6}/>
                 <GridFormField name={'blackCapsaleraColorLletra'} type={'color'} size={6}/>
             </Grid>

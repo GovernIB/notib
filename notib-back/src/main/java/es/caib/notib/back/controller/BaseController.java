@@ -160,9 +160,16 @@ public abstract class BaseController implements MessageSourceAware {
 		response.setHeader("Pragma", "");
 		response.setHeader("Expires", "");
 		response.setHeader("Cache-Control", "");
+		response.setHeader("X-Content-Type-Options", "nosniff");
 		response.setHeader("Content-Disposition","attachment; filename=\"" + fileName + "\"");
+		String contentType = "application/octet-stream";
 		if (fileName != null && !fileName.isEmpty()) {
-			response.setContentType(new MimetypesFileTypeMap().getContentType(fileName));
+			contentType = new MimetypesFileTypeMap().getContentType(fileName);
+		}
+		response.setContentType(contentType);
+		if ("image/svg+xml".equalsIgnoreCase(contentType)) {
+			response.setHeader("Content-Security-Policy",
+					"default-src 'none'; script-src 'none'; object-src 'none'; base-uri 'none';");
 		}
 		response.getOutputStream().write(fileContent);
 	}

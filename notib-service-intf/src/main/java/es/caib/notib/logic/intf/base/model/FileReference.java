@@ -1,7 +1,8 @@
 package es.caib.notib.logic.intf.base.model;
 
+import lombok.AllArgsConstructor;
 import lombok.Getter;
-import lombok.RequiredArgsConstructor;
+import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 /**
@@ -10,18 +11,12 @@ import lombok.Setter;
  * @author Límit Tecnologies
  */
 @Getter @Setter
-@RequiredArgsConstructor
+@NoArgsConstructor
+@AllArgsConstructor
 public class FileReference {
 
-	protected final String name;
-	protected final byte[] content;
-	protected final String contentType;
-	protected final Long contentLength;
-
-	public FileReference() {
-		this.name = null;
-		this.content = null;
-		this.contentType = null;
-		this.contentLength = null;
-	}
+	protected String name;
+	protected byte[] content;
+	protected String contentType;
+	protected Long contentLength;
 }
