@@ -1,6 +1,7 @@
 package es.caib.notib.back.controller;
 
 import es.caib.notib.back.config.WebMvcConfig;
+import es.caib.notib.back.config.scopedata.SessionScopedContext;
 import es.caib.notib.logic.intf.base.config.BaseConfig;
 import es.caib.notib.logic.intf.model.auth.NotibAuthenticationDetails;
 import es.caib.notib.logic.intf.service.AplicacioService;
@@ -60,6 +61,7 @@ public class SessioUsuariController {
 	};
 
 	private final AplicacioService aplicacioService;
+	private final SessionScopedContext sessionScopedContext;
 
 	@GetMapping(BaseConfig.API_PATH + "/sessioUsuari")
 	public ResponseEntity<SessioUsuari> sessioUsuari() {
@@ -91,7 +93,7 @@ public class SessioUsuariController {
 				email = email != null ? email : usuari.getEmail();
 			}
 		}
-		return ResponseEntity.ok(new SessioUsuari(auth.getName(), nom, email, rols));
+		return ResponseEntity.ok(new SessioUsuari(auth.getName(), nom, email, sessionScopedContext.getEntitatActualId(), rols));
 	}
 
 	/**
@@ -143,6 +145,7 @@ public class SessioUsuariController {
 		String codi;
 		String nom;
 		String email;
+		Long entitatActualId;
 		List<String> rols;
 	}
 

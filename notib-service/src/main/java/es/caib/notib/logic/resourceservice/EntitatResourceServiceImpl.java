@@ -4,6 +4,7 @@ import es.caib.notib.client.domini.EnviamentTipus;
 import es.caib.notib.logic.base.helper.AuthenticationHelper;
 import es.caib.notib.logic.base.service.BaseMutableResourceService;
 import es.caib.notib.logic.entitat.EntitatActivarDesactivarActionExecutor;
+import es.caib.notib.logic.entitat.EntitatImagesOnchangeLogicProcessor;
 import es.caib.notib.logic.entitat.EntitatResectActOrgansActionExecutor;
 import es.caib.notib.logic.entitat.LlibreEntitatActionExecutor;
 import es.caib.notib.logic.entitat.OficinaEntitatActionExecutor;
@@ -62,7 +63,7 @@ public class EntitatResourceServiceImpl extends BaseMutableResourceService<Entit
 	@PostConstruct
 	public void init() {
 
-		register(EntitatResource.Fields.logoCapsalera, new EntitatResourceLogoCapsaleraFieldFileManager());
+//		register(EntitatResource.Fields.logoCapsalera, new EntitatResourceLogoCapsaleraFieldFileManager());
 		register(EntitatResource.PERSPECTIVE_PERMISSIONS, new EntitatResourcePermisosPerspectiveApplicator(authenticationHelper, userSessionHelper, notibPermissionHelper));
 		register(EntitatResource.ACTION_LLIBRE_ENTITAT, new LlibreEntitatActionExecutor(entitatService));
 		register(EntitatResource.ACTION_OFICINA_ENTITAT, new OficinaEntitatActionExecutor(entitatService));
@@ -70,19 +71,38 @@ public class EntitatResourceServiceImpl extends BaseMutableResourceService<Entit
 		register(EntitatResource.ACTION_ACTIVAR, activarAction);
 		register(EntitatResource.ACTION_DESACTIVAR, activarAction);
 		register(EntitatResource.ACTION_RESET_ACT_ORGANS, new EntitatResectActOrgansActionExecutor(entitatService));
+		register(EntitatResource.Fields.logoImgFile, new EntitatImagesOnchangeLogicProcessor());
+		register(EntitatResource.Fields.faviconImgFile, new EntitatImagesOnchangeLogicProcessor());
+		register(EntitatResource.Fields.menuImgFile, new EntitatImagesOnchangeLogicProcessor());
+		register(EntitatResource.Fields.blackLogoImgFile, new EntitatImagesOnchangeLogicProcessor());
+		register(EntitatResource.Fields.blackFaviconImgFile, new EntitatImagesOnchangeLogicProcessor());
+		register(EntitatResource.Fields.blackMenuImgFile, new EntitatImagesOnchangeLogicProcessor());
 	}
 
 	@Override
 	protected void afterConversion(EntitatResourceEntity entity, EntitatResource resource) {
 
 		resource.setAclEntryCount(aclHelper.count(AclHelper.ENTITAT_CLASS, entity.getId(), null));
-			if (entity.getEntregaCie() == null) {
+		resource.setLogoImgFile(getFileReferenceByBytes("logo",  resource.getLogoImgBytes()));
+		resource.setFaviconImgFile(getFileReferenceByBytes("faviconLogo",  resource.getFaviconImgBytes()));
+		resource.setMenuImgFile(getFileReferenceByBytes("menuLogo",  resource.getMenuImgBytes()));
+		resource.setBlackLogoImgFile(getFileReferenceByBytes("logo",  resource.getBlackLogoImgBytes()));
+		resource.setBlackFaviconImgFile(getFileReferenceByBytes("faviconLogo",  resource.getBlackFaviconImgBytes()));
+		resource.setBlackMenuImgFile(getFileReferenceByBytes("menuLogo",  resource.getBlackMenuImgBytes()));
+
+		if (entity.getEntregaCie() == null) {
 			return;
 		}
 		var pagadorCie = entity.getEntregaCie().getPagadorCie();
 		resource.setEntregaCiePagadorCie(ResourceReference.toResourceReference(pagadorCie.getId(), pagadorCie.getNom()));
 		var pagadorPostal = entity.getEntregaCie().getPagadorPostal();
 		resource.setEntregaCiePagadorPostal(ResourceReference.toResourceReference(pagadorPostal.getId(), pagadorPostal.getNomContracteNum()));
+
+	}
+
+	private FileReference getFileReferenceByBytes(String name, byte[] bytes) {
+		if (bytes == null) return null;
+		return new FileReference(name, bytes, null, null);
 	}
 
 	@Override
@@ -237,24 +257,24 @@ public class EntitatResourceServiceImpl extends BaseMutableResourceService<Entit
 	/**
 	 * FieldFileManager pel camp de logo de la capçalera.
 	 */
-	public static class EntitatResourceLogoCapsaleraFieldFileManager implements FieldFileManager<EntitatResourceEntity> {
-
-		@Override
-		public FileReference read(EntitatResourceEntity entity, String fieldName) {
-
-			var content = entity.getLogoCapsalera();
-			return content != null ? new FileReference("logo.jpg", content, "image/jpeg", content.length) : null;
-		}
-
-		@Override
-		public void save(EntitatResourceEntity entity, String fieldName, FileReference fileReference) {
-			entity.setLogoCapsalera(fileReference != null ? fileReference.getContent() : null);
-		}
-
-		@Override
-		public void delete(EntitatResourceEntity entity, String fieldName) {
-			entity.setLogoCapsalera(null);
-		}
-	}
+//	public static class EntitatResourceLogoCapsaleraFieldFileManager implements FieldFileManager<EntitatResourceEntity> {
+//
+//		@Override
+//		public FileReference read(EntitatResourceEntity entity, String fieldName) {
+//
+//			var content = entity.getLogoCapsalera();
+//			return content != null ? new FileReference("logo.jpg", content, "image/jpeg", content.length) : null;
+//		}
+//
+//		@Override
+//		public void save(EntitatResourceEntity entity, String fieldName, FileReference fileReference) {
+//			entity.setLogoCapsalera(fileReference != null ? fileReference.getContent() : null);
+//		}
+//
+//		@Override
+//		public void delete(EntitatResourceEntity entity, String fieldName) {
+//			entity.setLogoCapsalera(null);
+//		}
+//	}
 
 }

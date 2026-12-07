@@ -6,7 +6,7 @@ import lombok.Setter;
 
 /**
  * Referència a un arxiu.
- * 
+ *
  * @author Límit Tecnologies
  */
 @Getter @Setter
@@ -16,6 +16,12 @@ public class FileReference {
 	protected final String name;
 	protected final byte[] content;
 	protected final String contentType;
-	protected final int contentLength;
+	protected final Long contentLength;
 
+	public FileReference() {
+		this.name = null;
+		this.content = null;
+		this.contentType = null;
+		this.contentLength = null;
+	}
 }

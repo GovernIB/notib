@@ -1349,4 +1349,36 @@ databaseChangeLog:
             id: 2_1_1_000-62
             author: limit
             changes:
-
+                -   addColumn:
+                        tableName: ${db_prefix}entitat
+                        columns:
+                            -   column:
+                                    name: logo_img
+                                    type: blob
+                            -   column:
+                                    name: logo_notib
+                                    type: blob
+                            -   column:
+                                    name: logo_menu
+                                    type: blob
+                            -   column:
+                                    name: capsalera_color_fons
+                                    type: varchar(7 ${varcharUnit})
+                            -   column:
+                                    name: capsalera_color_lletra
+                                    type: varchar(7 ${varcharUnit})
+                            -   column:
+                                    name: black_logo_img
+                                    type: blob
+                            -   column:
+                                    name: black_logo_notib
+                                    type: blob
+                            -   column:
+                                    name: black_logo_menu
+                                    type: blob
+                            -   column:
+                                    name: black_capsalera_color_fons
+                                    type: varchar(7 ${varcharUnit})
+                            -   column:
+                                    name: black_capsalera_color_lletra
+                                    type: varchar(7 ${varcharUnit})

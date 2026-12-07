@@ -4,26 +4,20 @@ import { useTranslation } from 'react-i18next';
 import Grid from '@mui/material/Grid';
 import Badge from '@mui/material/Badge';
 import Typography from '@mui/material/Typography';
-import Toolbar from '@mui/material/Toolbar';
 import Paper from '@mui/material/Paper';
 import Box from '@mui/material/Box';
-import { useTheme } from '@mui/material/styles';
 import {
     FormField,
     FormPage,
     MuiForm,
-    TextAvatar,
-    useAuthContext,
     useFormContext,
     useResourceApiService,
 } from 'reactlib';
 import EntitatFormTabTipusDocs from './EntitatFormTabTipusDocs';
 import EntitatFormTabAplicacions from './EntitatFormTabAplicacions';
 import EntitatFormTabPermisos from './EntitatFormTabPermisos';
-import goibLogoLight from '../../assets/goib_logo_light.svg';
-import notibLogoLight from '../../assets/NOT_DRA_COL.svg';
 import { useNotibContext } from '../../components/NotibContext';
-import GridFormField from '../../components/GridFormField';
+import GridFormField, {FileFormField} from '../../components/GridFormField';
 import { useTabParam } from '../../hooks/useSearchParams';
 import { FormTabs, FormTabContent } from '../../components/FormTabs';
 import Button from "@mui/material/Button";
@@ -46,57 +40,67 @@ const useEntitatId = () => {
     };
 };
 
-const CustomToolbar: React.FC = () => {
-
-    const theme = useTheme();
-    const { id, data } = useFormContext();
-    const { isReady: apiIsReady, fieldDownload: apiFieldDownload } = useResourceApiService('entitatResource');
-    const { getTokenParsed } = useAuthContext();
-    const [logoUrl, setLogoUrl] = React.useState<string>();
-    const [tokenParsed, setTokenParsed] = React.useState<any>();
-    const dataIsReady = data != null;
-    const backgroundColor = data?.colorFons ?? '#fff';
-    React.useEffect(() => setTokenParsed(getTokenParsed()), []);
-    React.useEffect(() => {
-
-        if (!apiIsReady || !dataIsReady) {
-            return;
-        }
-        if (!data.logoCapsalera) {
-            setLogoUrl(goibLogoLight);
-            return;
-        }
-        const args = { fieldName: 'logoCapsalera' };
-        apiFieldDownload(id, args).then((blobFileName) => setLogoUrl(URL.createObjectURL(blobFileName.blob)));
-
-    }, [apiIsReady, dataIsReady]);
-
-    React.useEffect(() => {
-            setLogoUrl(data.logoCapsalera ? `data:image/png;base64,${data.logoCapsalera.content}` : goibLogoLight);
-    }, [data?.logoCapsalera]);
-
-    return (
-        <Toolbar component={Paper} square sx={{ backgroundColor: backgroundColor }}>
-            {logoUrl && (<img alt="logo" src={logoUrl} height={49} style={{paddingLeft: '8px', paddingRight: '29px', borderRight: '1px solid ' + theme.palette.divider}}/>)}
-            <img alt="logo2" src={notibLogoLight} height={49} style={{ paddingLeft: '24px', verticalAlign: 'middle' }}/>
-            <div style={{ flexGrow: 1 }} />
-            {tokenParsed && <TextAvatar text={tokenParsed.name} />}
-        </Toolbar>
-    );
-};
+// const CustomToolbar: React.FC = () => {
+//
+//     const theme = useTheme();
+//     const { id, data } = useFormContext();
+//     const { isReady: apiIsReady, fieldDownload: apiFieldDownload } = useResourceApiService('entitatResource');
+//     const { getTokenParsed } = useAuthContext();
+//     const [logoUrl, setLogoUrl] = React.useState<string>();
+//     const [tokenParsed, setTokenParsed] = React.useState<any>();
+//     const dataIsReady = data != null;
+//     const backgroundColor = data?.colorFons ?? '#fff';
+//     React.useEffect(() => setTokenParsed(getTokenParsed()), []);
+//     React.useEffect(() => {
+//
+//         if (!apiIsReady || !dataIsReady) {
+//             return;
+//         }
+//         if (!data.logoCapsalera) {
+//             setLogoUrl(goibLogoLight);
+//             return;
+//         }
+//         const args = { fieldName: 'logoCapsalera' };
+//         apiFieldDownload(id, args).then((blobFileName) => setLogoUrl(URL.createObjectURL(blobFileName.blob)));
+//
+//     }, [apiIsReady, dataIsReady]);
+//
+//     React.useEffect(() => {
+//             setLogoUrl(data.logoCapsalera ? `data:image/png;base64,${data.logoCapsalera.content}` : goibLogoLight);
+//     }, [data?.logoCapsalera]);
+//
+//     return (
+//         <Toolbar component={Paper} square sx={{ backgroundColor: backgroundColor }}>
+//             {logoUrl && (<img alt="logo" src={logoUrl} height={49} style={{paddingLeft: '8px', paddingRight: '29px', borderRight: '1px solid ' + theme.palette.divider}}/>)}
+//             <img alt="logo2" src={notibLogoLight} height={49} style={{ paddingLeft: '24px', verticalAlign: 'middle' }}/>
+//             <div style={{ flexGrow: 1 }} />
+//             {tokenParsed && <TextAvatar text={tokenParsed.name} />}
+//         </Toolbar>
+//     );
+// };
 
 const EntitatFormTabPersonalitzar: React.FC = () => {
+
     const { t } = useTranslation();
     return (
         <Paper variant="outlined" sx={{ p: 2, pt: 1 }}>
             <Typography variant="h6" gutterBottom>{t('page.entitats.form.personalitzar.capsalera')}</Typography>
             <Grid container spacing={2} sx={{ mt: 2 }}>
-                <GridFormField size={6} name="logoCapsalera" accept="image/jpeg" />
-                <GridFormField size={3} name="colorLletra" type="color" />
-                <GridFormField size={3} name="colorFons" type="color" />
                 <Grid size={12}>
-                    <CustomToolbar />
+                    <Typography sx={{ borderBottom: '1px solid gray', mt: 2, mb: 1 }}>{t('page.entitats.form.personalitzar.temaClar')}</Typography>
                 </Grid>
+                <FileFormField name={'logoImgFile'} />
+                <FileFormField name={'faviconImgFile'} />
+                <GridFormField name={'capsaleraColorFons'} type={'color'} size={6} />
+                <GridFormField name={'capsaleraColorLletra'} type={'color'} size={6}/>
+
+                <Grid size={12}>
+                    <Typography sx={{ borderBottom: '1px solid gray', mt: 2, mb: 1 }}>{t('page.entitats.form.personalitzar.temaFosc')}</Typography>
+                </Grid>
+                <FileFormField name={'blackLogoImgFile'} />
+                <FileFormField name={'blackFaviconImgFile'} />
+                <GridFormField name={'blackCapsaleraColorFons'} type={'color'} size={6}/>
+                <GridFormField name={'blackCapsaleraColorLletra'} type={'color'} size={6}/>
             </Grid>
         </Paper>
     );

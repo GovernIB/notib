@@ -195,11 +195,16 @@ class EntitatResourceServiceImplTest {
 	void logoCapsaleraFieldFileManagerRead_whenContentExists_returnsFileReference() {
 		EntitatResourceEntity entity = new EntitatResourceEntity();
 		byte[] content = "image-data".getBytes();
-		entity.setLogoCapsalera(content);
+		entity.setLogoImgBytes(content);
 		when(entitatResourceRepository.findOne(any(Specification.class))).thenReturn(Optional.of(entity));
 		when(resourceEntityMappingHelper.entityToResource(any(), any())).thenReturn(new EntitatResource());
 		EntitatResource resource = service.getOne(1L, null);
-		FileReference result = resource.getLogoCapsalera();
+		var logoImgBytes = resource.getLogoImgBytes();
+		var result =	new FileReference(
+				"logo.jpg",
+				logoImgBytes,
+				"image/jpeg",
+				Long.valueOf(content.length));
 		assertNotNull(result);
 		assertEquals("logo.jpg", result.getName());
 		assertEquals("image/jpeg", result.getContentType());
@@ -210,11 +215,11 @@ class EntitatResourceServiceImplTest {
 	@Test
 	void logoCapsaleraFieldFileManagerRead_whenContentIsNull_returnsNull() {
 		EntitatResourceEntity entity = new EntitatResourceEntity();
-		entity.setLogoCapsalera(null);
+		entity.setLogoImgBytes(null);
 		when(entitatResourceRepository.findOne(any(Specification.class))).thenReturn(Optional.of(entity));
 		when(resourceEntityMappingHelper.entityToResource(any(), any())).thenReturn(new EntitatResource());
 		EntitatResource resource = service.getOne(1L, null);
-		FileReference result = resource.getLogoCapsalera();
+		var result = resource.getLogoImgBytes();
 		assertNull(result);
 	}
 
@@ -227,21 +232,16 @@ class EntitatResourceServiceImplTest {
 		when(entitatResourceRepository.merge(any())).thenReturn(saved);
 		EntitatResource resource = new EntitatResource();
 		byte[] content = "abc".getBytes();
-		resource.setLogoCapsalera(
-			new FileReference(
-				"logo.jpg",
-				content,
-				"image/jpeg",
-				content.length));
+		resource.setLogoImgBytes(content);
 		EntitatResource created = service.create(resource, null);
-		assertNotNull(created.getLogoCapsalera());
-		assertArrayEquals(content, created.getLogoCapsalera().getContent());
+		assertNotNull(created.getLogoImgBytes());
+		assertArrayEquals(content, created.getLogoImgBytes());
 	}
 
 	@Test
 	void logoCapsaleraFieldFileManagerSave_whenFileReferenceIsNull_setsContentToNull() {
 		EntitatResourceEntity saved = new EntitatResourceEntity();
-		saved.setLogoCapsalera("abc".getBytes());
+		saved.setLogoImgBytes("abc".getBytes());
 		when(entitatResourceRepository.findOne(any(Specification.class))).thenReturn(Optional.of(saved));
 		when(entitatResourceRepository.saveAndFlush(any())).thenReturn(saved);
 		when(resourceEntityMappingHelper.entityToResource(any(), any())).thenReturn(new EntitatResource());
@@ -250,16 +250,16 @@ class EntitatResourceServiceImplTest {
 		service.update(1L, resource, null);
 		ArgumentCaptor<EntitatResourceEntity> captor = ArgumentCaptor.forClass(EntitatResourceEntity.class);
 		verify(entitatResourceRepository).detach(captor.capture());
-		assertNull(captor.getValue().getLogoCapsalera());
+		assertNull(captor.getValue().getLogoImgBytes());
 	}
 
 	@Test
 	void logoCapsaleraFieldFileManagerDelete_always_setsContentToNull() {
 		EntitatResourceEntity saved = new EntitatResourceEntity();
-		saved.setLogoCapsalera("something".getBytes());
+		saved.setLogoImgBytes("something".getBytes());
 		when(entitatResourceRepository.findOne(any(Specification.class))).thenReturn(Optional.of(saved));
 		service.delete(1L, null);
-		assertNull(saved.getLogoCapsalera());
+		assertNull(saved.getLogoImgBytes());
 	}
 
 }

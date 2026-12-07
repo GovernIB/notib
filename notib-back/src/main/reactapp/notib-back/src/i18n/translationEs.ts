@@ -131,6 +131,8 @@ const translationEs = {
                 },
                 personalitzar: {
                     capsalera: 'Cabecera',
+                    temaClar: 'Configuración para el tema claro',
+                    temaFosc: 'Configuración para el tema oscuro'
                 },
                 tipusDocuments: {
                     tableColumn: {
