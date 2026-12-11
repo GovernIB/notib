@@ -10,6 +10,8 @@ import es.caib.notib.logic.intf.model.OrganGestorResource;
 import es.caib.notib.logic.intf.model.UsuariResource;
 import es.caib.notib.logic.intf.model.auth.NotibAuthenticationDetails;
 import es.caib.notib.logic.intf.resourceservice.UsuariResourceService;
+import es.caib.notib.logic.intf.service.UsuariService;
+import es.caib.notib.logic.usuaris.CanviCodiUsuariActionExecutor;
 import es.caib.notib.persist.resourceentity.OrganGestorResourceEntity;
 import es.caib.notib.persist.resourceentity.UsuariResourceEntity;
 import es.caib.notib.persist.resourcerepository.UsuariResourceRepository;
@@ -21,6 +23,7 @@ import org.springframework.security.core.userdetails.User;
 import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.stereotype.Service;
 
+import javax.annotation.PostConstruct;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
@@ -33,14 +36,18 @@ import java.util.Optional;
 @Slf4j
 @Service
 @RequiredArgsConstructor
-public class UsuariResourceServiceImpl
-	extends BaseMutableResourceService<UsuariResource, String, UsuariResourceEntity>
-	implements UsuariResourceService {
+public class UsuariResourceServiceImpl extends BaseMutableResourceService<UsuariResource, String, UsuariResourceEntity> implements UsuariResourceService {
 
 	private final AuthenticationHelper authenticationHelper;
 	private final UsuariResourceRepository usuariResourceRepository;
 	private final CacheHelper cacheHelper;
 	private final PermisosHelper permisosHelper;
+	private final UsuariService usuariService;
+
+	@PostConstruct
+	public void init() {
+		register(UsuariResource.ACTION_CANVI_CODI, new CanviCodiUsuariActionExecutor(authenticationHelper, usuariService));
+	}
 
 	@Override
 	protected void afterConversion(UsuariResourceEntity entity, UsuariResource resource) {

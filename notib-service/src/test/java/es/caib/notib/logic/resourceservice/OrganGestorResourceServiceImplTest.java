@@ -97,8 +97,8 @@ class OrganGestorResourceServiceImplTest {
 
 	@Test
 	void shouldReturnSuperFilterIfAdmin() {
-		when(authenticationHelper.isCurrentUserInRole(BaseConfig.ROLE_SUPER)).thenReturn(false);
-		when(authenticationHelper.isCurrentUserInRole(BaseConfig.ROLE_ADMIN)).thenReturn(true);
+		when(userSessionHelper.getCurrentRol()).thenReturn(BaseConfig.ROLE_ADMIN);
+		when(userSessionHelper.isRolSuper()).thenReturn(false);
 		String result = service.additionalSpringFilter("base", new String[]{}, false);
 		assertNotNull(result);
 	}

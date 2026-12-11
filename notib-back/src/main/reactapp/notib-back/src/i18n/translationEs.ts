@@ -79,6 +79,7 @@ const translationEs = {
             integracions: 'Integraciones',
             excepcions: 'Excepciones',
             cache: "Cache de aplicaciones",
+            canviCodiUsuaris: "Cambio de códigos de usuarios",
             activemq: "Monitor ActiveMQ",
             notificacionsCallbacksError: "Notificaciones callback erroneas",
             enviamentMassiu: "Envíos masivos",
@@ -1217,7 +1218,23 @@ const translationEs = {
                         principal: "Principal",
                     }
                 }
-            }
+            },
+            canviCodi: {
+                mapeig: "Mapeo de usuarios a actualizar",
+                mapeigComentari: "Añade todas las entradas que quieras utilizando el formato 'codigo_actual=codigo_nuevo'. Ejemplo: e12345678Z=u123456",
+                processant: "Procesando el cambio de código: {{antic}} -> {{nou}}",
+                formatError: "El formato no es correcto. El formato debe ser 'codiAntic=codiNou' y los códigos no pueden tener espacios",
+                anticEsActual: "No se puede cambiar el código del usuario actual",
+                anticNotFound: "El usuario a modificar no existe",
+                nouExists: "El usuario nuevo ya existe ({{antic}} -> {{nou}})",
+                nouExistsDetall: "Si continúas, los dos usuarios se unificarán con este último.",
+                canviCancelat: "Cambio cancelado",
+                processats: "{{count}} registros procesados",
+                botoModifica: "Modificar",
+                botoTancar: "Cerrar",
+                botoContinuar: "Continuar",
+                botoCancelar: "Cancelar",
+            },
         },
         forbidden: {
             message: 'No teniu accés a aquesta pàgina amb el rol actual',

@@ -3,7 +3,9 @@ package es.caib.notib.persist.repository.explotacio;
 import es.caib.notib.persist.entity.explotacio.ExplotDimensio;
 import es.caib.notib.persist.entity.explotacio.ExplotDimensioEntity;
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
 
 import java.util.List;
 
@@ -28,4 +30,9 @@ public interface ExplotDimensioRepository extends JpaRepository<ExplotDimensioEn
             + " ORDER BY n.entitat.id, p.id, n.organGestor.codi, n.usuariCodi, n.enviamentTipus, n.origen")
     public List<ExplotDimensio> getDimensionsPerEstadistiques();
 
+
+
+	@Modifying
+	@Query(value = "UPDATE not_explot_dim SET USUARI_CODI = :codiNou WHERE USUARI_CODI = :codiAntic", nativeQuery = true)
+	int updateUsuariCodi(@Param("codiAntic") String codiAntic, @Param("codiNou") String codiNou);
 }

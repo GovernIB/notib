@@ -157,6 +157,14 @@ export const getMenuEntries = (role: string | undefined, t: TFunction): MenuEntr
             icon: icons.cache,
             resourceName: 'cacheResource',
             hidden: role !== ROLE_SUPER,
+        },
+        {
+            id: 'caches',
+            title: t('app.menu.canviCodiUsuaris'),
+            to: '/canviCodiUsuaris',
+            icon: icons.canviCodiUsuaris,
+            resourceName: 'usuariResource',
+            hidden: role !== ROLE_SUPER,
         }
     ];
     const menuMonitoritza: MenuEntryWithResource[] = [
