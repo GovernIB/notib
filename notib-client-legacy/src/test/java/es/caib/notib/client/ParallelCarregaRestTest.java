@@ -49,6 +49,7 @@ public class ParallelCarregaRestTest {
     private static final AtomicInteger notificacionsCount = new AtomicInteger();
     private static final AtomicInteger enviamentsCount = new AtomicInteger();
     private static final Random random = new Random();
+    private static final int MAX_ITERACIONS = 250000;
 
     public static String getNotificacio() {
         int idx = notificacionsCount.get();
@@ -134,7 +135,7 @@ public class ParallelCarregaRestTest {
                 return;
             }
             try {
-                client.jerseyClient.destroy();
+                client.close();
             } catch (Exception ignored) {
             }
             client = null;
@@ -159,7 +160,7 @@ public class ParallelCarregaRestTest {
 
             String id;
             int index;
-            for (int i = 0; i < 250000; i++) {
+            for (int i = 0; i < ParallelCarregaRestTest.MAX_ITERACIONS; i++) {
                 System.out.println("Execució 0");
                 id = infoNot.getIdentificador();
                 index = id.lastIndexOf("_");
@@ -178,7 +179,7 @@ public class ParallelCarregaRestTest {
                     .organDir3Codi("A04003754")
                     .procedimentCodi("1000069")
                     .enviamentTipus(EnviamentTipus.NOTIFICACIO)
-                    .usuariCodi("e18225486x")
+                    .usuariCodi("not_super2")
 //                    .docUuid("8c01b36f-4dd6-46fd-b0a3-5a3f0581d2b9")
                     .destinataris(Arrays.asList(new PersonaV2[][]{
                             {   PersonaV2.builder().interessatTipus(InteressatTipus.FISICA).nom("Andreu").llinatge1("Adrover").llinatge2("Amoros").nif("11111111H").telefon("611111111").email("usuari1@limit.es").build() }}))
@@ -186,7 +187,7 @@ public class ParallelCarregaRestTest {
 
             String id;
             int index;
-            for (int i = 0; i < 250000; i++) {
+            for (int i = 0; i < ParallelCarregaRestTest.MAX_ITERACIONS; i++) {
                 System.out.println("Execució 1");
                 id = infoNot.getIdentificador();
                 index = id.lastIndexOf("_");
@@ -204,7 +205,7 @@ public class ParallelCarregaRestTest {
                     .organDir3Codi("A04003754")
                     .procedimentCodi("1000069")
                     .enviamentTipus(EnviamentTipus.NOTIFICACIO)
-                    .usuariCodi("e18225486x")
+                    .usuariCodi("not_super2")
 //                    .docUuid("8c01b36f-4dd6-46fd-b0a3-5a3f0581d2b9")
                     .destinataris(Arrays.asList(new PersonaV2[][]{
                             {   PersonaV2.builder().interessatTipus(InteressatTipus.FISICA).nom("Andreu").llinatge1("Adrover").llinatge2("Amoros").nif("11111111H").telefon("611111111").email("usuari1@limit.es").build() },
@@ -213,7 +214,7 @@ public class ParallelCarregaRestTest {
 
             String id;
             int index;
-            for (int i = 0; i < 250000; i++) {
+            for (int i = 0; i < ParallelCarregaRestTest.MAX_ITERACIONS; i++) {
                 System.out.println("Execució 2");
                 id = infoNot.getIdentificador();
                 index = id.lastIndexOf("_");
@@ -231,7 +232,7 @@ public class ParallelCarregaRestTest {
                     .organDir3Codi("A04003754")
                     .procedimentCodi("1000069")
                     .enviamentTipus(EnviamentTipus.NOTIFICACIO)
-                    .usuariCodi("e18225486x")
+                    .usuariCodi("not_super2")
 //                    .docUuid("8c01b36f-4dd6-46fd-b0a3-5a3f0581d2b9")
                     .destinataris(Arrays.asList(new PersonaV2[][]{
                             {   PersonaV2.builder().interessatTipus(InteressatTipus.FISICA).nom("Andreu").llinatge1("Adrover").llinatge2("Amoros").nif("11111111H").telefon("611111111").email("usuari1@limit.es").build()},
@@ -241,7 +242,7 @@ public class ParallelCarregaRestTest {
 
             String id;
             int index;
-            for (int i = 0; i < 250000; i++) {
+            for (int i = 0; i < ParallelCarregaRestTest.MAX_ITERACIONS; i++) {
                 System.out.println("Execució 3");
                 id = infoNot.getIdentificador();
                 index = id.lastIndexOf("_");
@@ -259,7 +260,7 @@ public class ParallelCarregaRestTest {
                     .organDir3Codi("A04003754")
                     .procedimentCodi("1000069")
                     .enviamentTipus(EnviamentTipus.COMUNICACIO)
-                    .usuariCodi("e18225486x")
+                    .usuariCodi("not_super2")
 //                    .docUuid("8c01b36f-4dd6-46fd-b0a3-5a3f0581d2b9")
                     .destinataris(Arrays.asList(new PersonaV2[][]{
                             {   PersonaV2.builder().interessatTipus(InteressatTipus.FISICA).nom("Andreu").llinatge1("Adrover").llinatge2("Amoros").nif("11111111H").telefon("611111111").email("usuari1@limit.es").build(),
@@ -269,7 +270,7 @@ public class ParallelCarregaRestTest {
 
             String id;
             int index;
-            for (int i = 0; i < 250000; i++) {
+            for (int i = 0; i < ParallelCarregaRestTest.MAX_ITERACIONS; i++) {
                 System.out.println("Execució 4");
                 id = infoNot.getIdentificador();
                 index = id.lastIndexOf("_");
@@ -287,7 +288,7 @@ public class ParallelCarregaRestTest {
                     .organDir3Codi("A04003754")
                     .procedimentCodi("1000069")
                     .enviamentTipus(EnviamentTipus.COMUNICACIO)
-                    .usuariCodi("e18225486x")
+                    .usuariCodi("not_super2")
 //                    .docUuid("8c01b36f-4dd6-46fd-b0a3-5a3f0581d2b9")
                     .destinataris(Arrays.asList(new PersonaV2[][]{
                             {   PersonaV2.builder().interessatTipus(InteressatTipus.FISICA).nom("Andreu").llinatge1("Adrover").llinatge2("Amoros").nif("11111111H").telefon("611111111").email("usuari1@limit.es").build() }}))
@@ -295,7 +296,7 @@ public class ParallelCarregaRestTest {
 
             String id;
             int index;
-            for (int i = 0; i < 250000; i++) {
+            for (int i = 0; i < ParallelCarregaRestTest.MAX_ITERACIONS; i++) {
                 System.out.println("Execució 5");
                 id = infoNot.getIdentificador();
                 index = id.lastIndexOf("_");
@@ -313,7 +314,7 @@ public class ParallelCarregaRestTest {
                     .organDir3Codi("A04003754")
                     .procedimentCodi("1000069")
                     .enviamentTipus(EnviamentTipus.COMUNICACIO)
-                    .usuariCodi("e18225486x")
+                    .usuariCodi("not_super2")
 //                    .docUuid("8c01b36f-4dd6-46fd-b0a3-5a3f0581d2b9")
                     .destinataris(Arrays.asList(new PersonaV2[][]{
                             {   PersonaV2.builder().interessatTipus(InteressatTipus.FISICA).nom("Andreu").llinatge1("Adrover").llinatge2("Amoros").nif("11111111H").telefon("611111111").email("usuari1@limit.es").build() },
@@ -322,7 +323,7 @@ public class ParallelCarregaRestTest {
 
             String id;
             int index;
-            for (int i = 0; i < 250000; i++) {
+            for (int i = 0; i < ParallelCarregaRestTest.MAX_ITERACIONS; i++) {
                 System.out.println("Execució 6");
                 id = infoNot.getIdentificador();
                 index = id.lastIndexOf("_");
@@ -340,7 +341,7 @@ public class ParallelCarregaRestTest {
                     .organDir3Codi("A04003754")
                     .procedimentCodi("1000069")
                     .enviamentTipus(EnviamentTipus.COMUNICACIO)
-                    .usuariCodi("e18225486x")
+                    .usuariCodi("not_super2")
 //                    .docUuid("8c01b36f-4dd6-46fd-b0a3-5a3f0581d2b9")
                     .destinataris(Arrays.asList(new PersonaV2[][]{
                             {   PersonaV2.builder().interessatTipus(InteressatTipus.FISICA).nom("Andreu").llinatge1("Adrover").llinatge2("Amoros").nif("11111111H").telefon("611111111").email("usuari1@limit.es").build(),
@@ -350,7 +351,7 @@ public class ParallelCarregaRestTest {
 
             String id;
             int index;
-            for (int i = 0; i < 250000; i++) {
+            for (int i = 0; i < ParallelCarregaRestTest.MAX_ITERACIONS; i++) {
                 System.out.println("Execució 7");
                 id = infoNot.getIdentificador();
                 index = id.lastIndexOf("_");
@@ -368,7 +369,7 @@ public class ParallelCarregaRestTest {
                     .organDir3Codi("A04003754")
                     .procedimentCodi("1000069")
                     .enviamentTipus(EnviamentTipus.NOTIFICACIO)
-                    .usuariCodi("e18225486x")
+                    .usuariCodi("not_super2")
 //                    .docUuid("8c01b36f-4dd6-46fd-b0a3-5a3f0581d2b9")
                     .destinataris(Arrays.asList(new PersonaV2[][]{
                             {   PersonaV2.builder().interessatTipus(InteressatTipus.FISICA).nom("Andreu").llinatge1("Adrover").llinatge2("Amoros").nif("11111111H").telefon("611111111").email("usuari1@limit.es").build(),
@@ -378,7 +379,7 @@ public class ParallelCarregaRestTest {
 
             String id;
             int index;
-            for (int i = 0; i < 250000; i++) {
+            for (int i = 0; i < ParallelCarregaRestTest.MAX_ITERACIONS; i++) {
                 System.out.println("Execució 8");
                 id = infoNot.getIdentificador();
                 index = id.lastIndexOf("_");
@@ -396,7 +397,7 @@ public class ParallelCarregaRestTest {
                     .organDir3Codi("A04003754")
                     .procedimentCodi("1000069")
                     .enviamentTipus(EnviamentTipus.NOTIFICACIO)
-                    .usuariCodi("e18225486x")
+                    .usuariCodi("not_super2")
 //                    .docUuid("8c01b36f-4dd6-46fd-b0a3-5a3f0581d2b9")
                     .destinataris(Arrays.asList(new PersonaV2[][]{
                             {   PersonaV2.builder().interessatTipus(InteressatTipus.FISICA).nom("Andreu").llinatge1("Adrover").llinatge2("Amoros").nif("11111111H").telefon("611111111").email("usuari1@limit.es").build(),
@@ -406,7 +407,7 @@ public class ParallelCarregaRestTest {
 
             String id;
             int index;
-            for (int i = 0; i < 250000; i++) {
+            for (int i = 0; i < ParallelCarregaRestTest.MAX_ITERACIONS; i++) {
                 System.out.println("Execució 9");
                 id = infoNot.getIdentificador();
                 index = id.lastIndexOf("_");
@@ -523,7 +524,7 @@ public class ParallelCarregaRestTest {
         public void tearDown() throws Exception {
             if (client != null && client.jerseyClient != null) {
                 try {
-                    client.jerseyClient.destroy();
+                    client.close();
                 } catch (Exception ignored) {
                 }
             }
@@ -531,7 +532,7 @@ public class ParallelCarregaRestTest {
 
 //        @Test
         public void testConsulta1() {
-            for (int i = 0; i < 250000; i++) {
+            for (int i = 0; i < ParallelCarregaRestTest.MAX_ITERACIONS; i++) {
                 System.out.println("Execució 1");
                 String identificador = getNotificacio();
                 if (identificador != null) {
@@ -542,7 +543,7 @@ public class ParallelCarregaRestTest {
 
 //        @Test
         public void testConsulta2() {
-            for (int i = 0; i < 250000; i++) {
+            for (int i = 0; i < ParallelCarregaRestTest.MAX_ITERACIONS; i++) {
                 System.out.println("Execució 1");
                 String identificador = getNotificacio();
                 if (identificador != null) {
@@ -553,7 +554,7 @@ public class ParallelCarregaRestTest {
 
 //        @Test
         public void testConsulta3() {
-            for (int i = 0; i < 250000; i++) {
+            for (int i = 0; i < ParallelCarregaRestTest.MAX_ITERACIONS; i++) {
                 System.out.println("Execució 1");
                 String identificador = getNotificacio();
                 if (identificador != null) {
@@ -600,7 +601,7 @@ public class ParallelCarregaRestTest {
         public void tearDown() throws Exception {
             if (client != null && client.jerseyClient != null) {
                 try {
-                    client.jerseyClient.destroy();
+                    client.close();
                 } catch (Exception ignored) {
                 }
             }
@@ -608,7 +609,7 @@ public class ParallelCarregaRestTest {
 
         @Test
         public void testConsulta1() {
-            for (int i = 0; i < 250000; i++) {
+            for (int i = 0; i < ParallelCarregaRestTest.MAX_ITERACIONS; i++) {
                 System.out.println("Execució 1");
                 String referencia = getEnviament();
                 if (referencia != null) {
@@ -619,7 +620,7 @@ public class ParallelCarregaRestTest {
 
         @Test
         public void testConsulta2() {
-            for (int i = 0; i < 250000; i++) {
+            for (int i = 0; i < ParallelCarregaRestTest.MAX_ITERACIONS; i++) {
                 System.out.println("Execució 1");
                 String referencia = getEnviament();
                 if (referencia != null) {
@@ -630,7 +631,7 @@ public class ParallelCarregaRestTest {
 
         @Test
         public void testConsulta3() {
-            for (int i = 0; i < 250000; i++) {
+            for (int i = 0; i < ParallelCarregaRestTest.MAX_ITERACIONS; i++) {
                 System.out.println("Execució 1");
                 String referencia = getEnviament();
                 if (referencia != null) {
@@ -677,7 +678,7 @@ public class ParallelCarregaRestTest {
         public void tearDown() throws Exception {
             if (client != null && client.jerseyClient != null) {
                 try {
-                    client.jerseyClient.destroy();
+                    client.close();
                 } catch (Exception ignored) {
                 }
             }
@@ -685,7 +686,7 @@ public class ParallelCarregaRestTest {
 
         @Test
         public void testConsulta1() {
-            for (int i = 0; i < 250000; i++) {
+            for (int i = 0; i < ParallelCarregaRestTest.MAX_ITERACIONS; i++) {
                 System.out.println("Execució 1");
                 DadesConsulta dadesConsulta = DadesConsulta.builder().identificador(getNotificacio()).build();
                 if (dadesConsulta.getIdentificador() != null) {
@@ -696,7 +697,7 @@ public class ParallelCarregaRestTest {
 
         @Test
         public void testConsulta2() {
-            for (int i = 0; i < 250000; i++) {
+            for (int i = 0; i < ParallelCarregaRestTest.MAX_ITERACIONS; i++) {
                 System.out.println("Execució 1");
                 DadesConsulta dadesConsulta = DadesConsulta.builder().referencia(getEnviament()).build();
                 if (dadesConsulta.getReferencia() != null) {
@@ -707,7 +708,7 @@ public class ParallelCarregaRestTest {
 
         @Test
         public void testConsulta3() {
-            for (int i = 0; i < 250000; i++) {
+            for (int i = 0; i < ParallelCarregaRestTest.MAX_ITERACIONS; i++) {
                 System.out.println("Execució 1");
                 DadesConsulta dadesConsulta = DadesConsulta.builder().referencia(getEnviament()).ambJustificant(true).build();
                 if (dadesConsulta.getReferencia() != null) {
@@ -755,7 +756,7 @@ public class ParallelCarregaRestTest {
         public void tearDown() throws Exception {
             if (client != null && client.jerseyClient != null) {
                 try {
-                    client.jerseyClient.destroy();
+                    client.close();
                 } catch (Exception ignored) {
                 }
             }
@@ -763,7 +764,7 @@ public class ParallelCarregaRestTest {
 
         @Test
         public void testConsulta1() {
-            for (int i = 0; i < 250000; i++) {
+            for (int i = 0; i < ParallelCarregaRestTest.MAX_ITERACIONS; i++) {
                 System.out.println("Execució 1");
                 String identificador = getNotificacio();
                 if (identificador != null) {
@@ -774,7 +775,7 @@ public class ParallelCarregaRestTest {
 
         @Test
         public void testConsulta2() {
-            for (int i = 0; i < 250000; i++) {
+            for (int i = 0; i < ParallelCarregaRestTest.MAX_ITERACIONS; i++) {
                 System.out.println("Execució 1");
                 String identificador = getNotificacio();
                 if (identificador != null) {
@@ -785,7 +786,7 @@ public class ParallelCarregaRestTest {
 
         @Test
         public void testConsulta3() {
-            for (int i = 0; i < 250000; i++) {
+            for (int i = 0; i < ParallelCarregaRestTest.MAX_ITERACIONS; i++) {
                 System.out.println("Execució 1");
                 String identificador = getNotificacio();
                 if (identificador != null) {

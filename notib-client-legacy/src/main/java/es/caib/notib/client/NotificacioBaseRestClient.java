@@ -1,5 +1,5 @@
 /**
- * 
+ *
  */
 package es.caib.notib.client;
 
@@ -17,7 +17,7 @@ import java.io.IOException;
 
 /**
  * Client REST per al servei de notificacions de NOTIB.
- * 
+ *
  * @author Limit Tecnologies <limit@limit.es>
  */
 @Slf4j
@@ -74,8 +74,21 @@ public abstract class NotificacioBaseRestClient {
 		jerseyClient = null;
 	}
 
+	public void close() {
+		if (jerseyClient != null) {
+			try {
+				jerseyClient.destroy();
+			} catch (Exception ignored) {
+			}
+			jerseyClient = null;
+		}
+	}
+
 	protected Client generarClient() {
 
+		if (jerseyClient != null) {
+			return jerseyClient;
+		}
 		jerseyClient = Client.create();
 		jerseyClient.setConnectTimeout(connecTimeout);
 		jerseyClient.setReadTimeout(readTimeout);
@@ -109,5 +122,5 @@ public abstract class NotificacioBaseRestClient {
 	protected ObjectMapper getMapper() {
 		return new ObjectMapper().configure(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES, false);
 	}
-	
+
 }
