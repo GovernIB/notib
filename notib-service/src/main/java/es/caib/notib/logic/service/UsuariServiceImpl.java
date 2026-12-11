@@ -22,6 +22,7 @@ import es.caib.notib.logic.intf.service.PermisosService;
 import es.caib.notib.logic.intf.service.ProcedimentService;
 import es.caib.notib.logic.intf.service.UsuariService;
 import es.caib.notib.persist.entity.UsuariEntity;
+import es.caib.notib.persist.repository.AccioMassivaRepository;
 import es.caib.notib.persist.repository.AplicacioRepository;
 import es.caib.notib.persist.repository.AvisRepository;
 import es.caib.notib.persist.repository.ColumnesRepository;
@@ -37,6 +38,8 @@ import es.caib.notib.persist.repository.NotificacioEventRepository;
 import es.caib.notib.persist.repository.NotificacioMassivaRepository;
 import es.caib.notib.persist.repository.NotificacioRepository;
 import es.caib.notib.persist.repository.NotificacioTableViewRepository;
+import es.caib.notib.persist.repository.auditoria.NotificacioAuditRepository;
+import es.caib.notib.persist.repository.auditoria.NotificacioEnviamentAuditRepository;
 import es.caib.notib.persist.repository.PagadorCieFormatFullaRepository;
 import es.caib.notib.persist.repository.PagadorCieFormatSobreRepository;
 import es.caib.notib.persist.repository.PagadorCieRepository;
@@ -45,6 +48,9 @@ import es.caib.notib.persist.repository.PersonaRepository;
 import es.caib.notib.persist.repository.ProcSerOrganRepository;
 import es.caib.notib.persist.repository.ProcedimentRepository;
 import es.caib.notib.persist.repository.UsuariRepository;
+import es.caib.notib.persist.repository.explotacio.ExplotDimensioRepository;
+import es.caib.notib.persist.repository.explotacio.ExplotEnvInfoRepository;
+import es.caib.notib.persist.resourcerepository.ExcepcioLogResourceRepository;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Pageable;
@@ -98,6 +104,10 @@ public class UsuariServiceImpl implements UsuariService {
     @Autowired
     private EnviamentTableRepository enviamentTableRepository;
     @Autowired
+    private NotificacioAuditRepository notificacioAuditRepository;
+    @Autowired
+    private NotificacioEnviamentAuditRepository notificacioEnviamentAuditRepository;
+    @Autowired
     private GrupProcSerRepository grupProcSerRepository;
     @Autowired
     private GrupRepository grupRepository;
@@ -113,6 +123,14 @@ public class UsuariServiceImpl implements UsuariService {
     private AvisRepository avisRepository;
     @Autowired
     private AplicacioRepository aplicacioRepository;
+	@Autowired
+    private ExplotDimensioRepository explotDimensioRepository;
+	@Autowired
+    private ExplotEnvInfoRepository explotEnvInfoRepository;
+	@Autowired
+	private AccioMassivaRepository accioMassivaRepository;
+	@Autowired
+	private ExcepcioLogResourceRepository excepcioLogRepository;
     @Autowired
     private SpringCacheBasedAclCache aclCache;
     @Autowired
@@ -444,6 +462,14 @@ public class UsuariServiceImpl implements UsuariService {
         registresModificats += enviamentTableRepository.updateCreatedByCodi(codiAntic, codiNou);
         registresModificats += enviamentTableRepository.updateLastModifiedByCodi(codiAntic, codiNou);
         log.info("> NOT_NOTIFICACIO_ENV_TABLE: " + (System.currentTimeMillis() - t0) + " ms");
+        //		NOT_NOTIFICACIO_AUDIT
+        t0 = System.currentTimeMillis();
+        registresModificats += notificacioAuditRepository.updateUsuariAuditoria(codiAntic, codiNou);
+        log.info("> NOT_NOTIFICACIO_AUDIT: " + (System.currentTimeMillis() - t0) + " ms");
+        //		NOT_NOTIFICACIO_ENV_AUDIT
+        t0 = System.currentTimeMillis();
+        registresModificats += notificacioEnviamentAuditRepository.updateUsuariAuditoria(codiAntic, codiNou);
+        log.info("> NOT_NOTIFICACIO_ENV_AUDIT: " + (System.currentTimeMillis() - t0) + " ms");
         //		NOT_PRO_GRUP
         t0 = System.currentTimeMillis();
         registresModificats += grupProcSerRepository.updateUsuariAuditoria(codiAntic, codiNou);
@@ -472,20 +498,46 @@ public class UsuariServiceImpl implements UsuariService {
         t0 = System.currentTimeMillis();
         registresModificats += avisRepository.updateUsuariAuditoria(codiAntic, codiNou);
         log.info("> NOT_AVIS: " + (System.currentTimeMillis() - t0) + " ms");
-//		NOT_APLICACIO
+		//		NOT_APLICACIO
         t0 = System.currentTimeMillis();
         registresModificats += aplicacioRepository.updateUsuariAuditoria(codiAntic, codiNou);
 		registresModificats += aplicacioRepository.updateUsuariCodi(codiAntic, codiNou);
         log.info("> NOT_APLICACIO: " + (System.currentTimeMillis() - t0) + " ms");
+		// 		NOT_EXPLOT_DIM
+        t0 = System.currentTimeMillis();
+		registresModificats += explotDimensioRepository.updateUsuariCodi(codiAntic, codiNou);
+        log.info("> NOT_EXPLOT_DIM: " + (System.currentTimeMillis() - t0) + " ms");
+		// 		NOT_EXPLOT_ENV_INFO
+        t0 = System.currentTimeMillis();
+		registresModificats += explotEnvInfoRepository.updateUsuariCodi(codiAntic, codiNou);
+        log.info("> NOT_EXPLOT_ENV_INFO: " + (System.currentTimeMillis() - t0) + " ms");
+		//		NOT_ACCIO_MASSIVA
+		t0 = System.currentTimeMillis();
+		registresModificats += accioMassivaRepository.updateUsuariAuditoria(codiAntic, codiNou);
+		log.info("> NOT_ACCIO_MASSIVA: " + (System.currentTimeMillis() - t0) + " ms");
+		//		NOT_EXCEPCIO_LOG
+		t0 = System.currentTimeMillis();
+		registresModificats += excepcioLogRepository.updateUsuariAuditoria(codiAntic, codiNou);
+		log.info("> NOT_EXCEPCIO_LOG: " + (System.currentTimeMillis() - t0) + " ms");
 
         return registresModificats;
     }
 
-    private int updateUsuariPermisos(String codiAntic, String codiNou) {
+	private int updateUsuariPermisos(String codiAntic, String codiNou) {
 
-        log.info("Actualizar usuari permisos de l'usuari");
-        return usuariRepository.updateUsuariPermis(codiAntic, codiNou);
-    }
+		// Si l'usuari nou no té SID, simplement es reanomena el SID de l'usuari antic
+		var registresModificats = usuariRepository.updateUsuariPermis(codiAntic, codiNou);
+
+		// Si l'usuari nou ja tenia SID (fusió), es traspassen els permisos de l'usuari antic al nou
+		// (si s'ha reanomenat el SID, aquestes consultes no modifiquen cap registre)
+		registresModificats += usuariRepository.deleteUsuariPermisDuplicats(codiAntic, codiNou);
+		registresModificats += usuariRepository.mergeUsuariPermisEntries(codiAntic, codiNou);
+		registresModificats += usuariRepository.mergeUsuariPermisOwner(codiAntic, codiNou);
+		registresModificats += usuariRepository.deleteUsuariPermisSid(codiAntic, codiNou);
+
+		return registresModificats;
+	}
+
 
     private Long updateUsuariReferencies(String codiAntic, String codiNou, Long entitatId) {
 

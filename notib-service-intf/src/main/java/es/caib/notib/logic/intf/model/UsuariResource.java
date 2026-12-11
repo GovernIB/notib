@@ -4,9 +4,13 @@ import es.caib.notib.client.domini.Idioma;
 import es.caib.notib.client.domini.MenuEstil;
 import es.caib.notib.client.domini.NumElementsPaginaDefecte;
 import es.caib.notib.client.domini.Tema;
+import es.caib.notib.logic.intf.dto.usuari.CanviCodiUsuari;
 import es.caib.notib.logic.intf.base.annotation.ResourceAccessConstraint;
+import es.caib.notib.logic.intf.base.annotation.ResourceArtifact;
 import es.caib.notib.logic.intf.base.annotation.ResourceConfig;
+import es.caib.notib.logic.intf.base.config.BaseConfig;
 import es.caib.notib.logic.intf.base.model.BaseResource;
+import es.caib.notib.logic.intf.base.model.ResourceArtifactType;
 import es.caib.notib.logic.intf.base.model.ResourceReference;
 import es.caib.notib.logic.intf.base.permission.PermissionEnum;
 import lombok.Getter;
@@ -34,11 +38,26 @@ import java.util.List;
 	accessConstraints = @ResourceAccessConstraint(
 		type = ResourceAccessConstraint.ResourceAccessConstraintType.AUTHENTICATED,
 		grantedPermissions = { PermissionEnum.READ, PermissionEnum.WRITE }
-	)
+	),
+	artifacts = {
+		@ResourceArtifact(
+			type = ResourceArtifactType.ACTION,
+			code = UsuariResource.ACTION_CANVI_CODI,
+			formClass = CanviCodiUsuari.class,
+			accessConstraints = {
+				@ResourceAccessConstraint(
+					type = ResourceAccessConstraint.ResourceAccessConstraintType.ROLE,
+					roles = { BaseConfig.ROLE_SUPER }
+				)
+			}
+		)
+	}
 )
 public class UsuariResource extends BaseResource<String> {
 
 	public static final String FILTER_CODE = "FILTER_USUARI_PERMIS";
+	public static final String ACTION_CANVI_CODI = "CANVI_CODI_USUARI";
+
 
 	@NotNull
 	@Size(max = 64)

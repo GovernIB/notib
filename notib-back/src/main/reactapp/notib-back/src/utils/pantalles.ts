@@ -23,6 +23,7 @@ export type Pantalla = 'home'
     | 'notificacionsCallbackError'
     | 'propietats'
     | 'caches'
+    | 'canviCodiUsuaris'
     | 'avisos'
     | 'notificacions'
     | 'enviaments'
@@ -67,6 +68,7 @@ export const PANTALLA_ROLS: Record<Pantalla, string[]> = {
     notificacionsCallbackError: [ROLE_SUPER],
     propietats: [ROLE_SUPER],
     caches: [ROLE_SUPER],
+    canviCodiUsuaris: [ROLE_SUPER],
     avisos: [ROLE_SUPER],
     notificacions: [ROLE_ADMIN, ROLE_ADMIN_LECTURA, ROLE_ORGAN, ROLE_USER],
     enviaments: [ROLE_ADMIN, ROLE_ADMIN_LECTURA, ROLE_ORGAN, ROLE_USER],

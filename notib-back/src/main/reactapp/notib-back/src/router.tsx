@@ -31,6 +31,7 @@ import Accessibilitat from "./pages/Accesibilitat.tsx";
 import Sitemap from "./pages/Sitemap.tsx";
 import ProtectedRoute from "./components/ProtectedRoute.tsx";
 import {ExcepcioGrid} from "./pages/excepcio/ExcepcioGrid.tsx";
+import CanviCodiUsuaris from "./pages/usuaris/CanviCodiUsuaris.tsx";
 
 export const router = createBrowserRouter(
     [
@@ -247,6 +248,12 @@ export const router = createBrowserRouter(
                     element: <ProtectedRoute pantalla="caches" />,
                     children: [
                         { path: 'caches', element: <CacheGrid /> },
+                    ],
+                },
+                {
+                    element: <ProtectedRoute pantalla="canviCodiUsuaris" />,
+                    children: [
+                        { path: 'canviCodiUsuaris', element: <CanviCodiUsuaris/> },
                     ],
                 },
                 {
