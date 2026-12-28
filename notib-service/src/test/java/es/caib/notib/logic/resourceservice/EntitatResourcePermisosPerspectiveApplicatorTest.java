@@ -3,6 +3,7 @@ package es.caib.notib.logic.resourceservice;
 import es.caib.notib.logic.base.helper.AuthenticationHelper;
 import es.caib.notib.logic.helper.NotibPermissionHelper;
 import es.caib.notib.logic.helper.UserSessionHelper;
+import es.caib.notib.logic.helper.UsuarisRefreshHelper;
 import es.caib.notib.logic.intf.base.config.BaseConfig;
 import es.caib.notib.logic.intf.base.exception.PerspectiveApplicationException;
 import es.caib.notib.logic.intf.model.EntitatResource;
@@ -35,6 +36,8 @@ public class EntitatResourcePermisosPerspectiveApplicatorTest {
 	private UserSessionHelper userSessionHelper;
 	@Mock
 	private NotibPermissionHelper notibPermissionHelper;
+	@Mock
+	private UsuarisRefreshHelper usuarisRefreshHelper;
 
 	private EntitatResourceServiceImpl.EntitatResourcePermisosPerspectiveApplicator applicator;
 
@@ -64,8 +67,9 @@ public class EntitatResourcePermisosPerspectiveApplicatorTest {
 		when(authenticationHelper.isCurrentUserInRole(BaseConfig.ROLE_USER)).thenReturn(true);
 		when(userSessionHelper.getCurrentEntitatId()).thenReturn(1L);
 		// simulam que hi ha permisos
-		when(notibPermissionHelper.organGestorIdsWithPermissionRecursive(any()))
-			.thenReturn(List.of(1L));
+		when(notibPermissionHelper.organGestorIdsWithPermissionRecursive(any())).thenReturn(List.of(1L));
+		when(notibPermissionHelper.procedimentServeiNoComuIdsWithPermission(any(), any())).thenReturn(List.of(1L));
+		when(notibPermissionHelper.procedimentServeiComuOrganGestorIdsWithPermission(any(), any())).thenReturn(List.of(1L));
 		applicator.applySingle("code", entity, resource);
 		assertTrue(resource.isCrearNotificacions());
 		assertTrue(resource.isCrearComunicacions());

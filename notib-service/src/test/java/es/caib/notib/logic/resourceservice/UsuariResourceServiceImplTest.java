@@ -1,6 +1,7 @@
 package es.caib.notib.logic.resourceservice;
 
 import es.caib.notib.logic.base.helper.AuthenticationHelper;
+import es.caib.notib.logic.helper.UsuarisRefreshHelper;
 import es.caib.notib.logic.intf.model.auth.NotibAuthenticationDetails;
 import es.caib.notib.persist.resourceentity.UsuariResourceEntity;
 import es.caib.notib.persist.resourcerepository.UsuariResourceRepository;
@@ -35,6 +36,8 @@ class UsuariResourceServiceImplTest {
 	private AuthenticationHelper authenticationHelper;
 	@Mock
 	private UsuariResourceRepository usuariResourceRepository;
+	@Mock
+	private UsuarisRefreshHelper usuarisRefreshHelper;
 	@InjectMocks
 	private UsuariResourceServiceImpl service;
 

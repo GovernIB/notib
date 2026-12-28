@@ -181,11 +181,10 @@ class EntitatResourceServiceImplTest {
 		when(resourceEntityMappingHelper.entityToResource(any(), any())).thenReturn(new EntitatResource());
 		when(authenticationHelper.isCurrentUserInRole(BaseConfig.ROLE_USER)).thenReturn(true);
 		when(userSessionHelper.getCurrentEntitatId()).thenReturn(1L);
-		when(notibPermissionHelper.organGestorIdsWithPermissionRecursive(any()))
-			.thenReturn(List.of(1L));
-		EntitatResource resource = service.getOne(
-			1L,
-			new String[] { EntitatResource.PERSPECTIVE_PERMISSIONS });
+		when(notibPermissionHelper.organGestorIdsWithPermissionRecursive(any())).thenReturn(List.of(1L));
+		when(notibPermissionHelper.procedimentServeiNoComuIdsWithPermission(any(), any())).thenReturn(List.of(1L));
+		when(notibPermissionHelper.procedimentServeiComuOrganGestorIdsWithPermission(any(), any())).thenReturn(List.of(1L));
+		EntitatResource resource = service.getOne(1L, new String[] { EntitatResource.PERSPECTIVE_PERMISSIONS });
 		assertTrue(resource.isCrearNotificacions());
 		assertTrue(resource.isCrearComunicacions());
 		assertTrue(resource.isCrearSir());
@@ -202,11 +201,7 @@ class EntitatResourceServiceImplTest {
 		when(resourceEntityMappingHelper.entityToResource(any(), any())).thenReturn(mapped);
 		EntitatResource resource = service.getOne(1L, null);
 		var logoImgBytes = resource.getLogoImgBytes();
-		var result =	new FileReference(
-				"logo.jpg",
-				logoImgBytes,
-				"image/jpeg",
-				Long.valueOf(content.length));
+		var result = new FileReference("logo.jpg", logoImgBytes, "image/jpeg", Long.valueOf(content.length));
 		assertNotNull(result);
 		assertEquals("logo.jpg", result.getName());
 		assertEquals("image/jpeg", result.getContentType());
