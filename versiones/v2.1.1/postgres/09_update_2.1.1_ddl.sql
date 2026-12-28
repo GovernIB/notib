@@ -23,3 +23,15 @@ CREATE INDEX not_excepcio_log_sign_idx ON not_excepcio_log (signatura, data_darr
 GRANT SELECT, UPDATE, INSERT, DELETE ON NOT_EXCEPCIO_LOG TO WWW_NOTIB;
 ALTER TABLE not_mon_int ADD COLUMN excepcio_id BIGINT;
 ALTER TABLE not_mon_int ADD CONSTRAINT not_mon_int_excepcio_fk FOREIGN KEY (excepcio_id) REFERENCES not_excepcio_log (id);
+
+ALTER TABLE not_entitat
+	ADD COLUMN logo_img bytea,
+  	ADD COLUMN logo_notib bytea,
+	ADD COLUMN logo_menu bytea,
+	ADD COLUMN capsalera_color_fons varchar(7),
+	ADD COLUMN capsalera_color_lletra varchar(7),
+	ADD COLUMN black_logo_img bytea,
+	ADD COLUMN black_logo_notib bytea,
+	ADD COLUMN black_logo_menu bytea,
+	ADD COLUMN black_capsalera_color_fons varchar(7),
+	ADD COLUMN black_capsalera_color_lletra varchar(7);

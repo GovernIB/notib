@@ -255,4 +255,15 @@ INSERT INTO not_CONFIG (id,POSITION, KEY, VALUE, JBOSS_PROPERTY, DESCRIPTION, GR
 INSERT INTO not_CONFIG (id,POSITION, KEY, VALUE, JBOSS_PROPERTY, DESCRIPTION, GROUP_CODE, TYPE_CODE, CONFIG_GROUP_ID, CONFIG_TYPE_ID) VALUES (not_HIBERNATE_SEQ.NEXTVAL, 1, 'es.caib.ripea.excepcions.dedup.minuts', '10', 0, 'Minuts durant els quals una excepció repetida no es torna a registrar (només s''incrementa el comptador d''ocurrències). 0 per desactivar', 'SCHEDULLED', 'INT', (SELECT ID FROM not_CONFIG_GROUP g WHERE g.code = 'SCHEDULLED'), (SELECT ID FROM not_CONFIG_TYPE t WHERE t.code = 'INT') );
 
 
+-- Changeset db/changelog/changes/2_1_1_000.yaml::2_1_1_000-62::limit
 
+ALTER TABLE not_entitat ADD logo_img BLOB;
+ALTER TABLE not_entitat ADD logo_notib BLOB;
+ALTER TABLE not_entitat ADD logo_menu BLOB;
+ALTER TABLE not_entitat ADD capsalera_color_fons VARCHAR2(7 CHAR);
+ALTER TABLE not_entitat ADD capsalera_color_lletra VARCHAR2(7 CHAR);
+ALTER TABLE not_entitat ADD black_logo_img BLOB;
+ALTER TABLE not_entitat ADD black_logo_notib BLOB;
+ALTER TABLE not_entitat ADD black_logo_menu BLOB;
+ALTER TABLE not_entitat ADD black_capsalera_color_fons VARCHAR2(7 CHAR);
+ALTER TABLE not_entitat ADD black_capsalera_color_lletra VARCHAR2(7 CHAR);

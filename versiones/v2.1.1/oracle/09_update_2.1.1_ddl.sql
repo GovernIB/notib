@@ -3,3 +3,14 @@ CREATE INDEX NOT_EXCEPCIO_LOG_SIGN_IDX ON NOT_EXCEPCIO_LOG (SIGNATURA, DATA_DARR
 GRANT SELECT, UPDATE, INSERT, DELETE ON NOT_EXCEPCIO_LOG TO WWW_NOTIB;
 ALTER TABLE not_mon_int ADD excepcio_id NUMBER(19, 0);
 ALTER TABLE not_mon_int ADD CONSTRAINT not_MON_INT_EXCEPCIO_FK FOREIGN KEY (excepcio_id) REFERENCES not_EXCEPCIO_LOG (ID);
+
+ALTER TABLE not_entitat ADD logo_img BLOB;
+ALTER TABLE not_entitat ADD logo_notib BLOB;
+ALTER TABLE not_entitat ADD logo_menu BLOB;
+ALTER TABLE not_entitat ADD capsalera_color_fons VARCHAR2(7 CHAR);
+ALTER TABLE not_entitat ADD capsalera_color_lletra VARCHAR2(7 CHAR);
+ALTER TABLE not_entitat ADD black_logo_img BLOB;
+ALTER TABLE not_entitat ADD black_logo_notib BLOB;
+ALTER TABLE not_entitat ADD black_logo_menu BLOB;
+ALTER TABLE not_entitat ADD black_capsalera_color_fons VARCHAR2(7 CHAR);
+ALTER TABLE not_entitat ADD black_capsalera_color_lletra VARCHAR2(7 CHAR);
