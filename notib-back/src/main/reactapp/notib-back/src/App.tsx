@@ -1,4 +1,4 @@
-import { useRef } from 'react';
+import {useEffect, useRef} from 'react';
 import { useTranslation } from 'react-i18next';
 import { Outlet } from 'react-router-dom';
 import Alert from '@mui/material/Alert';
@@ -31,6 +31,7 @@ import {
 import SseProvider from "./components/SseClient.tsx";
 import {UserPreferencesProvider, useUserPreferences} from "./components/UserProfile.tsx";
 import TemaProvider from "./components/TemaProvider.tsx";
+import { useCapsaleraColors, useEntitatSession } from './components/Session.tsx';
 
 export const envVars = {
     VITE_API_URL: import.meta.env.VITE_API_URL,
@@ -57,6 +58,39 @@ export const getEnvApiUrl = () => {
 
 const version = '0.0.0';
 
+type FaviconLink = { href: string; type?: string; sizes?: string };
+
+// Els mateixos que declara index.html (public/): SVG i PNG per als navegadors sense suport d'SVG
+const defaultFavicons: FaviconLink[] = [
+    { href: `${import.meta.env.BASE_URL}favicon.svg`, type: 'image/svg+xml' },
+    { href: `${import.meta.env.BASE_URL}favicon.png`, type: 'image/png', sizes: '32x32' },
+];
+
+// Substitueix tots els <link rel="icon">: si només se'n canviàs un, el navegador podria triar l'altre
+const changeFavicon = (entitatFaviconUrl?: string) => {
+    const head = document.getElementsByTagName('head')[0];
+    head.querySelectorAll("link[rel~='icon']").forEach((link) => link.remove());
+
+    const favicons: FaviconLink[] = entitatFaviconUrl ? [{ href: entitatFaviconUrl }] : defaultFavicons;
+    favicons.forEach(({ href, type, sizes }) => {
+        const link = document.createElement('link');
+        link.rel = 'icon';
+        if (type) link.type = type;
+        if (sizes) link.setAttribute('sizes', sizes);
+        link.href = href;
+        head.appendChild(link);
+    });
+};
+
+// Les imatges de l'entitat arriben en base64 i sense el tipus. El navegador dedueix el de les binàries
+// encara que digui PNG, però un SVG només el pinta si s'indica. És l'únic format admès que és text XML.
+const isSvgBase64 = (img: string): boolean => /^(\xEF\xBB\xBF)?\s*</.test(atob(img.slice(0, 64)));
+
+export const getImgFromBytes = (img: string): string | undefined => {
+    return img ? `data:${isSvgBase64(img) ? 'image/svg+xml' : 'image/png'};base64,${img}` : undefined;
+};
+
+
 const InnerApp: React.FC = () => {
     const { t } = useTranslation();
     const { estilMenu } = useUserPreferences();
@@ -64,8 +98,10 @@ const InnerApp: React.FC = () => {
     const menuEntries = getMenuEntries(currentRole, t);
     const theme = useTheme();
     const mode = theme.palette.mode;
+    const isDark = theme.palette.mode === 'dark';
     const bgColor= mode === 'light' ? theme.palette.background.paper : undefined;
-    const textColor= bgColor ? theme.palette.getContrastText(bgColor) : undefined;
+    const { value: entitat } = useEntitatSession();
+    const capsalera = useCapsaleraColors();
     const currentRoleSuperOrEntitatSelected= currentRole === ROLE_SUPER || currentRole === ROLE_APLICACIO || currentEntitatId != null;
     // Mentre es canvia de rol o d'entitat, isReady torna a ser false momentàniament i, per tant, també
     // currentRoleSuperOrEntitatSelected (l'entitat es reinicia fins que se'n selecciona una de nova).
@@ -77,11 +113,14 @@ const InnerApp: React.FC = () => {
     if (currentRoleSuperOrEntitatSelected) {
         hasBeenSelectedRef.current = true;
     }
+    useEffect(() => {
+        changeFavicon(getImgFromBytes(entitat?.conf?.favicon));
+    }, [entitat?.conf?.favicon]);
     const logoColor = mode === 'light' ? notibLogoLight : notibLogoDark;
     return (
         <BaseApp
             code="NOTIB"
-            logo={mode === 'light' ? goibLogoLight : goibLogoDark}
+            logo={getImgFromBytes(entitat?.conf?.logo) || (isDark ? goibLogoDark : goibLogoLight)}
             logoStyle={{
                 // El logo del Govern és més ample que la caixa: s'hi ajusta sense deformar-se.
                 '& img': { height: LOGO_HEIGHT + 'px', maxWidth: '100%', objectFit: 'contain', display: 'block' },
@@ -113,12 +152,12 @@ const InnerApp: React.FC = () => {
             availableLanguages={['ca', 'es']}
             menuEntries={(currentRoleSuperOrEntitatSelected || hasBeenSelectedRef.current) ? menuEntries : undefined}
             menuAppearance={estilMenu}
-            appbarBackgroundColor={bgColor}
+            appbarBackgroundColor={capsalera.fons ? capsalera.fons : bgColor}
             // El botó de menú duu ml -12, així que amb APPBAR_PADDING_LEFT queda centrat a la
             // mateixa columna que les icones del menú lateral. L'alçada mínima substitueix els 64px
             // que la llibreria dona a la barra.
             appbarStyle={{
-                color: textColor,
+                color: capsalera.lletra,
                 paddingLeft: APPBAR_PADDING_LEFT + 'px',
                 minHeight: HEADER_HEIGHT + 'px',
             }}

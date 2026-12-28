@@ -51,10 +51,6 @@ public class EntitatResourceEntity extends BaseAuditableResourceEntity<EntitatRe
 	private String descripcio;
 	@Column(name = "activa", nullable = false)
 	private boolean activa;
-	@Column(name = "color_fons", length = 1024)
-	private String colorFons;
-	@Column(name = "color_lletra", length = 1024)
-	private String colorLletra;
 	@Column(name = "tipus_doc_default")
 	private TipusDocumentEnumDto tipusDocDefault;
 	@Column(name = "nom_oficina_virtual")
@@ -74,10 +70,40 @@ public class EntitatResourceEntity extends BaseAuditableResourceEntity<EntitatRe
 	@Column(name = "data_actualitzacio")
 	LocalDate dataActualitzacio;
 
-	@Lob
-	@Basic(fetch = FetchType.LAZY)
-	@Column(name = "logo_cap")
-	private byte[] logoCapsalera;
+	//	@Column(name = "color_fons", length = 1024)
+//	private String colorFons;
+//	@Column(name = "color_lletra", length = 1024)
+//	private String colorLletra;
+//	@Lob
+//	@Basic(fetch = FetchType.LAZY)
+//	@Column(name = "logo_cap")
+//	private byte[] logoCapsalera;
+
+	//Dades de configuracio modo light
+	@Column(name = "logo_img")
+	private byte[] logoImgBytes;
+	@Column(name = "logo_notib")
+	private byte[] faviconImgBytes;
+	@Column(name = "logo_menu")
+	private byte[] menuImgBytes;
+	@Column(name = "capsalera_color_fons", length = 7)
+	private String capsaleraColorFons;
+	@Column(name = "capsalera_color_lletra", length = 7)
+	private String capsaleraColorLletra;
+
+	//Dades de configuracio modo dark
+	@Column(name = "black_logo_img")
+	private byte[] blackLogoImgBytes;
+	@Column(name = "black_logo_notib")
+	private byte[] blackFaviconImgBytes;
+	@Column(name = "black_logo_menu")
+	private byte[] blackMenuImgBytes;
+	@Column(name = "black_capsalera_color_fons", length = 7)
+	private String blackCapsaleraColorFons;
+	@Column(name = "black_capsalera_color_lletra", length = 7)
+	private String blackCapsaleraColorLletra;
+
+
 
 	@ManyToOne(fetch = FetchType.LAZY)
 	@JoinColumn(
@@ -95,9 +121,8 @@ public class EntitatResourceEntity extends BaseAuditableResourceEntity<EntitatRe
 	private long version = 0;
 
 	@Builder
-	public EntitatResourceEntity(
-			EntitatResource resource,
-			EntregaCieResourceEntity entregaCie) {
+	public EntitatResourceEntity(EntitatResource resource, EntregaCieResourceEntity entregaCie) {
+
 		this.codi = resource.getCodi();
 		this.nom = resource.getNom();
 		this.tipus = resource.getTipus();
@@ -107,8 +132,8 @@ public class EntitatResourceEntity extends BaseAuditableResourceEntity<EntitatRe
 		this.ambEntregaDeh = resource.isAmbEntregaDeh();
 		this.descripcio = resource.getDescripcio();
 		this.activa = resource.isActiva();
-		this.colorFons = resource.getColorFons();
-		this.colorLletra = resource.getColorLletra();
+//		this.colorFons = resource.getColorFons();
+//		this.colorLletra = resource.getColorLletra();
 		this.tipusDocDefault = resource.getTipusDocDefault();
 		this.nomOficinaVirtual = resource.getNomOficinaVirtual();
 		this.oficina = resource.getOficina();
@@ -116,6 +141,17 @@ public class EntitatResourceEntity extends BaseAuditableResourceEntity<EntitatRe
 		this.llibre = resource.getLlibre();
 		this.llibreNom = resource.getLlibreNom();
 		this.oficinaEntitat = resource.isOficinaEntitat();
+		this.logoImgBytes = resource.getLogoImgBytes();
+		this.faviconImgBytes = resource.getFaviconImgBytes();
+		this.menuImgBytes = resource.getMenuImgBytes();
+		this.capsaleraColorFons = resource.getCapsaleraColorFons();
+		this.capsaleraColorLletra = resource.getCapsaleraColorLletra();
+		this.blackLogoImgBytes = resource.getBlackLogoImgBytes();
+		this.blackFaviconImgBytes = resource.getFaviconImgBytes();
+		this.blackMenuImgBytes = resource.getMenuImgBytes();
+		this.blackCapsaleraColorFons = resource.getCapsaleraColorFons();
+		this.blackCapsaleraColorLletra = resource.getCapsaleraColorLletra();
+
 		this.entregaCie = entregaCie;
 	}
 

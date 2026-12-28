@@ -294,7 +294,7 @@ class NotificacioResourceServiceImplTest {
 				"document.txt",
 				new byte[] { 1 },
 				"text/plain",
-				1));
+				1L));
 		resource.setDocumentsInfo(List.of(doc));
 		when(legacyHelper.notificacioAdjuntCreate(any())).thenReturn("fileId");
 		when(documentRepo.save(any())).thenAnswer(i -> i.getArgument(0));

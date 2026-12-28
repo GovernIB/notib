@@ -1049,8 +1049,8 @@ public abstract class BaseReadonlyResourceController<R extends Resource<? extend
 		if (referencedResourceFieldAndClass.isPresent()) {
 			if (pageable != null) {
 				// Només es fa la consulta de recursos si la petició conté informació de paginació.
-				Class<RR> referencedResourceClass = (Class<RR>)referencedResourceFieldAndClass.get().getClazz();
-				ReadonlyResourceService<RR, RID> resourceService = resourceServiceLocator.
+				Class<?> referencedResourceClass = referencedResourceFieldAndClass.get().getClazz();
+				ReadonlyResourceService<RR, ?> resourceService = (ReadonlyResourceService<RR, ?>)resourceServiceLocator.
 						getReadOnlyEntityResourceServiceForResourceClass(referencedResourceClass);
 				Page<RR> page = resourceService.findPage(
 						quickFilter,
@@ -1115,9 +1115,9 @@ public abstract class BaseReadonlyResourceController<R extends Resource<? extend
 				getArtifactAwareResourceClass(artifactType, artifactCode),
 				fieldName);
 		if (referencedResourceFieldAndClass.isPresent()) {
-			Class<RR> referencedResourceClass = (Class<RR>)referencedResourceFieldAndClass.get().getClazz();
-			ReadonlyResourceService<RR, RID> resourceService = resourceServiceLocator.
-					getReadOnlyEntityResourceServiceForResourceClass(referencedResourceClass);
+			Class<?> referencedResourceClass = referencedResourceFieldAndClass.get().getClazz();
+			ReadonlyResourceService<RR, RID> resourceService = (ReadonlyResourceService<RR, RID>)resourceServiceLocator.
+				getReadOnlyEntityResourceServiceForResourceClass(referencedResourceClass);
 			RR resource = resourceService.getOne(id, perspectives);
 			EntityModel<RR> entityModel = toEntityModel(
 					resource,
@@ -1819,8 +1819,13 @@ public abstract class BaseReadonlyResourceController<R extends Resource<? extend
 		HttpHeaders headers = new HttpHeaders();
 		headers.set("Content-Disposition", "attachment; filename=" + file.getName());
 		headers.set("Access-Control-Expose-Headers", "Content-Disposition");
+		headers.set("X-Content-Type-Options", "nosniff");
+		String contentType = file.getContentType() != null ? file.getContentType() : "application/octet-stream";
+		if ("image/svg+xml".equalsIgnoreCase(contentType)) {
+			headers.set("Content-Security-Policy", "default-src 'none'; script-src 'none'; object-src 'none'; base-uri 'none';");
+		}
 		bodyBuilder.headers(headers);
-		MediaType mediaType = file.getContentType() != null ? MediaType.valueOf(file.getContentType()) : MediaType.APPLICATION_OCTET_STREAM;
+		MediaType mediaType = MediaType.valueOf(contentType);
 		bodyBuilder.contentType(mediaType);
 		if (file.getContent() != null) {
 			bodyBuilder.contentLength(file.getContent().length);

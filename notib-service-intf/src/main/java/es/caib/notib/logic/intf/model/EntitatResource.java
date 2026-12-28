@@ -3,6 +3,7 @@ package es.caib.notib.logic.intf.model;
 import es.caib.notib.logic.intf.base.annotation.ResourceAccessConstraint;
 import es.caib.notib.logic.intf.base.annotation.ResourceArtifact;
 import es.caib.notib.logic.intf.base.annotation.ResourceConfig;
+import es.caib.notib.logic.intf.base.annotation.ResourceField;
 import es.caib.notib.logic.intf.base.config.BaseConfig;
 import es.caib.notib.logic.intf.base.model.BaseResource;
 import es.caib.notib.logic.intf.base.model.FileReference;
@@ -13,6 +14,7 @@ import es.caib.notib.logic.intf.base.validation.CustomValidation;
 import es.caib.notib.logic.intf.dto.EntitatTipusEnumDto;
 import es.caib.notib.logic.intf.dto.TipusDocumentEnumDto;
 import es.caib.notib.logic.intf.dto.entitat.EntitatActionParams;
+import es.caib.notib.logic.intf.model.validator.ValidImageFile;
 import es.caib.notib.logic.intf.model.validator.entitat.CodiDir3EntitatNoRepetit;
 import es.caib.notib.logic.intf.model.validator.entitat.CodiEntitatNoRepetit;
 import lombok.EqualsAndHashCode;
@@ -20,6 +22,7 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 import lombok.experimental.FieldNameConstants;
+import org.springframework.data.annotation.Transient;
 
 import javax.validation.constraints.NotNull;
 import javax.validation.constraints.Size;
@@ -160,10 +163,6 @@ public class EntitatResource extends BaseResource<Long> {
 	@Size(max = 1024)
 	private String descripcio;
 	private boolean activa = true;
-	@Size(max = 1024)
-	private String colorFons;
-	@Size(max = 1024)
-	private String colorLletra;
 	private TipusDocumentEnumDto tipusDocDefault;
 	private boolean llibreEntitat;
 	@Size(max = 255)
@@ -176,10 +175,34 @@ public class EntitatResource extends BaseResource<Long> {
 	@Size(max = 255)
 	private String nomOficinaVirtual;
 
-	private FileReference logoCapsalera;
-	//private boolean eliminarLogoCap;
-	//private byte[] logoPeuBytes;
-	//private boolean eliminarLogoPeu;
+//	@Size(max = 1024)
+//	private String colorFons;
+//	@Size(max = 1024)
+//	private String colorLletra;
+//	private FileReference logoCapsalera;
+
+	//Dades de configuracio modo light
+	private byte[] logoImgBytes;
+	private byte[] faviconImgBytes;
+	private byte[] menuImgBytes;
+	private String capsaleraColorFons;
+	private String capsaleraColorLletra;
+
+	//Dades de configuracio modo dark
+	private byte[] blackLogoImgBytes;
+	private byte[] blackFaviconImgBytes;
+	private byte[] blackMenuImgBytes;
+	private String blackCapsaleraColorFons;
+	private String blackCapsaleraColorLletra;
+
+	@Transient
+	@ResourceField(onChangeActive = true) @ValidImageFile private FileReference logoImgFile;
+	@Transient @ResourceField(onChangeActive = true) @ValidImageFile private FileReference faviconImgFile;
+	@Transient @ResourceField(onChangeActive = true) @ValidImageFile private FileReference menuImgFile;
+
+	@Transient @ResourceField(onChangeActive = true) @ValidImageFile private FileReference blackLogoImgFile;
+	@Transient @ResourceField(onChangeActive = true) @ValidImageFile private FileReference blackFaviconImgFile;
+	@Transient @ResourceField(onChangeActive = true) @ValidImageFile private FileReference blackMenuImgFile;
 
 	private boolean entregaCieActiva;
 	private ResourceReference<EntregaCieResource, Long> entregaCie;

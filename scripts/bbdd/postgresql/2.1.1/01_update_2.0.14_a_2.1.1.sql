@@ -272,3 +272,16 @@ INSERT INTO not_config (id, position, key, value, jboss_property, description, g
 INSERT INTO not_config (id, position, key, value, jboss_property, description, group_code, type_code, config_group_id, config_type_id) VALUES (nextval('not_hibernate_sequence'), 1, 'es.caib.notib.excepcions.neteja.cron', '0 0 3 * * SAT', 0, 'Expressió cron per indicar quan executar la tasca que esborra les excepcions antigues del monitor d''excepcions', 'SCHEDULLED', 'CRON', (SELECT id FROM not_config_group g WHERE g.code = 'SCHEDULLED'), (SELECT id FROM not_config_type t WHERE t.code = 'CRON') );
 
 INSERT INTO not_config (id, position, key, value, jboss_property, description, group_code, type_code, config_group_id, config_type_id) VALUES (nextval('not_hibernate_sequence'), 1, 'es.caib.ripea.excepcions.dedup.minuts', '10', 0, 'Minuts durant els quals una excepció repetida no es torna a registrar (només s''incrementa el comptador d''ocurrències). 0 per desactivar', 'SCHEDULLED', 'INT', (SELECT id FROM not_config_group g WHERE g.code = 'SCHEDULLED'), (SELECT id FROM not_config_type t WHERE t.code = 'INT') );
+
+-- Changeset db/changelog/changes/2_1_1_000.yaml::2_1_1_000-62::limit
+ALTER TABLE not_entitat
+	ADD COLUMN logo_img bytea,
+  ADD COLUMN logo_notib bytea,
+  ADD COLUMN logo_menu bytea,
+  ADD COLUMN capsalera_color_fons varchar(7),
+  ADD COLUMN capsalera_color_lletra varchar(7),
+  ADD COLUMN black_logo_img bytea,
+  ADD COLUMN black_logo_notib bytea,
+  ADD COLUMN black_logo_menu bytea,
+  ADD COLUMN black_capsalera_color_fons varchar(7),
+  ADD COLUMN black_capsalera_color_lletra varchar(7);

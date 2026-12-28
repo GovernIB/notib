@@ -1,6 +1,9 @@
 import { Breakpoint, Button, Grid, GridSize, Icon, Typography, useMediaQuery, useTheme } from '@mui/material';
 import { FormField, FormFieldProps, useFormContext } from 'reactlib';
 import { isTypingFieldType, useFilterAutoApply } from './FilterAutoApplyContext';
+import {useTranslation} from "react-i18next";
+import {useUserSession} from "./Session";
+import {useMemo} from "react";
 type ResponsiveStyleValue<T> = T | Array<T | null> | { [key in Breakpoint]?: T | null };
 
 type GridFormFieldProps = FormFieldProps & {
@@ -56,6 +59,39 @@ export const GridButtonField = (props: any) => {
         </GridButton>
     );
 };
+
+export function formatByteCount(bytes:number) {
+    if (bytes < 1024) return bytes + ' B';
+    const exp = Math.floor(Math.log(bytes) / Math.log(1024));
+    const pre = 'KMGTPE'.charAt(exp - 1) + 'B';
+    const value = bytes / Math.pow(1024, exp);
+    return value.toFixed(2) + ' ' + pre;
+}
+
+type GridFormField = FormFieldProps & {
+    size?: any,
+    hidden?: boolean,
+    digitsOnly?: boolean,
+}
+
+export const FileFormField = (props: GridFormField & { maxSize?: number }) => {
+    const { t } = useTranslation();
+    const { value: user } = useUserSession()
+    const { maxSize: propMaxSize, ...rest } = props;
+    const maxSize = propMaxSize ?? user?.sessionScope?.maxUploadFileSize ?? 0;
+    const mssg = useMemo(()=>t('page.contingut.alert.fileSize', {maxSize: formatByteCount(maxSize)}),[t, maxSize]);
+
+    const adjuntValidator = (value: any) => {
+        if (maxSize > 0 && value && value.contentLength >= maxSize) {
+            return [{
+                field: props.name,
+                message: mssg
+            }];
+        }
+    }
+    return <GridFormField {...rest} size={6} componentProps={{...(rest?.componentProps ?? {}), title: mssg}} type={"file"} validator={adjuntValidator}/>
+}
+
 
 const GridFormField: React.FC<GridFormFieldProps> = (props) => {
 

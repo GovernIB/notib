@@ -13,26 +13,25 @@ import java.util.Collection;
 
 /**
  * Localitzador de serveis de tipus ResourceService donat un recurs.
- * 
+ *
  * @author Límit Tecnologies
  */
 @Component
 public class ResourceServiceLocator {
-
 	@Autowired(required = false)
 	private Collection<ReadonlyResourceService<?, ?>> readonlyResourceServices;
 
-	public <R extends Resource<ID>, ID extends Serializable> ReadonlyResourceService<R, ID> getReadOnlyEntityResourceServiceForResourceClass(
-			Class<? extends Serializable> resourceClass) throws ComponentNotFoundException {
-		ReadonlyResourceService<R, ID> resourceServiceFound = null;
+	public ReadonlyResourceService<?, ?> getReadOnlyEntityResourceServiceForResourceClass(
+		Class<?> resourceClass) throws ComponentNotFoundException {
+		ReadonlyResourceService<?, ?> resourceServiceFound = null;
 		if (readonlyResourceServices != null) {
 			for (ReadonlyResourceService<?, ?> resourceService: readonlyResourceServices) {
 				Class<?> serviceResourceClass = TypeUtil.getArgumentClassFromGenericSuperclass(
-						resourceService.getClass(),
-						ReadonlyResourceService.class,
-						0);
+					resourceService.getClass(),
+					ReadonlyResourceService.class,
+					0);
 				if (resourceClass.equals(serviceResourceClass)) {
-					resourceServiceFound = (ReadonlyResourceService<R, ID>)resourceService;
+					resourceServiceFound = resourceService;
 					break;
 				}
 			}
@@ -44,11 +43,11 @@ public class ResourceServiceLocator {
 		}
 	}
 
-	public <R extends Resource<ID>, ID extends Serializable> MutableResourceService<R, ID> getMutableEntityResourceServiceForResourceClass(
-			Class<? extends Serializable> resourceClass) throws ComponentNotFoundException {
-		ReadonlyResourceService<R, ID> readOnlyService = getReadOnlyEntityResourceServiceForResourceClass(resourceClass);
+	public MutableResourceService<?, ?> getMutableEntityResourceServiceForResourceClass(
+		Class<?> resourceClass) throws ComponentNotFoundException {
+		ReadonlyResourceService<?, ?> readOnlyService = getReadOnlyEntityResourceServiceForResourceClass(resourceClass);
 		if (readOnlyService instanceof MutableResourceService) {
-			return (MutableResourceService<R, ID>)readOnlyService;
+			return (MutableResourceService<?, ?>)readOnlyService;
 		} else {
 			throw new ComponentNotFoundException(resourceClass, "MutableResourceService for resource class " + resourceClass.getName());
 		}

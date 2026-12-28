@@ -14,6 +14,7 @@ import lombok.extern.slf4j.Slf4j;
 import org.apache.activemq.broker.jmx.BrokerViewMBean;
 import org.apache.activemq.broker.jmx.QueueViewMBean;
 import org.apache.commons.lang.StringUtils;
+import org.springframework.context.annotation.Profile;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.Pageable;
@@ -36,6 +37,7 @@ import java.util.List;
 @Slf4j
 @Service
 @RequiredArgsConstructor
+@Profile("!remoteBroker")
 public class ActiveMqDetailResourceServiceImpl extends BaseMutableResourceService<ActiveMqDetailResource, String, ActiveMqDetailResourceEntity> implements ActiveMqDetailResourceService {
 
 	private final MetricsHelper metricsHelper;

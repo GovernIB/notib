@@ -80,6 +80,7 @@ const translationCa = {
             monitorAplicacions: 'Aplicacions',
             excepcions: 'Excepcions',
             cache: "Cache d'aplicacions",
+            canviCodiUsuaris: "Canvi de codis d'usuaris",
             activemq: 'Monitor ActiveMQ',
             notificacionsCallbacksError: 'Notificacions callback erronies',
             monitorSistema: 'Monitor de sistema',
@@ -142,6 +143,8 @@ const translationCa = {
                 },
                 personalitzar: {
                     capsalera: 'Capçalera',
+                    temaClar: 'Configuració pel tema clar',
+                    temaFosc: 'Configuració pel tema fosc'
                 },
                 tipusDocuments: {
                     tableColumn: {
@@ -1264,6 +1267,22 @@ const translationCa = {
                         principal: "Principal",
                     }
                 }
+            },
+            canviCodi: {
+                mapeig: "Mapeig d'usuaris a actualitzar",
+                mapeigComentari: "Afegeix totes les entrades que vulguis emprant el format 'codi_actual=codi_nou'. Exemple: e12345678Z=u123456",
+                processant: "Processant el canvi de codi: {{antic}} -> {{nou}}",
+                formatError: "El format no és correcte. El format ha de ser 'codiAntic=codiNou' i els codis no poden tenir espais",
+                anticEsActual: "No es pot canviar el codi de l'usuari actual",
+                anticNotFound: "L'usuari a modificar no existeix",
+                nouExists: "L'usuari nou ja existeix ({{antic}} -> {{nou}})",
+                nouExistsDetall: "Si continues s'unificaran els dos usuaris amb aquest últim.",
+                canviCancelat: "Canvi cancel·lat",
+                processats: "{{count}} registres processats",
+                botoModifica: "Modifica",
+                botoTancar: "Tanca",
+                botoContinuar: "Continuar",
+                botoCancelar: "Cancel·la",
             }
         },
         sitemap: {

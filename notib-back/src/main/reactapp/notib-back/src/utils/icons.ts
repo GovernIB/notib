@@ -30,6 +30,7 @@ export const icons = {
     pagadorPostal: 'markunread_mailbox',
     pagadorCie: 'mark_as_unread',
     cache: 'sd_storage',
+    canviCodiUsuaris: 'group',
     integracio: 'sync_alt',
     monitorAplicacions: 'show_chart',
     metrica: 'bar_chart',
