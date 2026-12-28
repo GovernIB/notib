@@ -218,7 +218,7 @@ const EntregaPostalFields: React.FC = () => {
                     <GridFormField size={4} name="domiciliBloc" />
                     <GridFormField size={4} name="domiciliCodiPostal" required />
                     {estranger && <GridFormField size={6} name="domiciliPaisCodiIso" autocomplete required  />}
-                    {nacional || apCorreus && (
+                    {(nacional || apCorreus) && (
                         <>
                             <GridFormField size={6} name="domiciliProvinciaCodi"  autocomplete required={nacional || apCorreus} />
                             <GridFormField size={6}
